@@ -40,13 +40,20 @@ main { width:min(100%,760px); margin:auto; padding:18px 15px 42px; }
 .eyebrow { font-size:10px; color:var(--green); font-weight:900; letter-spacing:1.7px; text-transform:uppercase; }
 h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; margin:14px 0; }
 .intro { font-size:14px; line-height:1.65; color:var(--muted); max-width:590px; }
-.nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:24px 0 17px; }
+.nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:24px 0 17px; }
 .nav button {
   min-width:0; background:#172019; border:1px solid var(--line);
   border-radius:13px; color:#bdc9bb; padding:13px 4px;
   font-size:12px; font-weight:850; transition:.15s;
 }
 .nav button.active { background:var(--green); border-color:var(--green); color:#10170c; }
+.promo-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid #29362a; }
+.promo-row:last-child { border-bottom:0; }
+.promo-code { font-size:14px; font-weight:950; letter-spacing:.3px; color:var(--green); overflow-wrap:anywhere; }
+.promo-reward { font-size:12px; color:#c3cec0; line-height:1.45; margin-top:3px; }
+.promo-copy { flex:0 0 auto; width:auto; padding:9px 12px; font-size:11px; }
+.promo-feature { background:linear-gradient(145deg,#20351d,#101810); border:1px solid #648d3d; border-radius:16px; padding:14px; margin:12px 0 16px; }
+.promo-feature .promo-code { font-size:20px; }
 .panel {
   background:linear-gradient(145deg,rgba(26,37,27,.98),rgba(16,22,17,.98));
   border:1px solid var(--line); border-radius:20px;
@@ -105,8 +112,7 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
   html { scroll-behavior:auto; }
   * { transition:none!important; }
 }
-</style>
-</head>
+</style></head>
 <body>
 <main>
 <header class="top">
@@ -120,6 +126,7 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
   <button type="button" class="active" data-tab="cars">🚘 Авто</button>
   <button type="button" data-tab="jobs">💼 Работы</button>
   <button type="button" data-tab="rewards">🎁 Награды</button>
+  <button type="button" data-tab="promos">🎟️ Коды</button>
   <button type="button" data-tab="base">📍 База</button>
 </nav>
 
@@ -184,8 +191,32 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
       <small>Введи название работы для поиска.</small>
     </div>
   </div>
-</section>
 
+  <div class="panel">
+    <div class="eyebrow">Личный расчёт</div>
+    <div class="title">Калькулятор заработка</div>
+    <p class="desc">Укажи оплату за один рейс, заказ или задание и время выполнения. Рассчитаем примерный доход.</p>
+    <div class="grid2">
+      <label class="field">
+        <span>Заработок за одно действие (вирты)</span>
+        <input id="earnAmount" type="number" min="0" inputmode="numeric" placeholder="Например, 150000">
+      </label>
+      <label class="field">
+        <span>Время на одно действие (мин.)</span>
+        <input id="earnMinutes" type="number" min="1" max="1440" inputmode="numeric" placeholder="Например, 10">
+      </label>
+    </div>
+    <label class="field">
+      <span>Сколько часов планируешь играть?</span>
+      <input id="earnHours" type="number" min="0.1" max="24" step="0.1" inputmode="decimal" value="2">
+    </label>
+    <button class="btn primary" id="earnCalcBtn" type="button">Рассчитать заработок</button>
+    <div id="earnResult" class="result">
+      <small>Введи оплату и время выполнения — увидишь доход за час и за игровую сессию.</small>
+    </div>
+    <p class="note">Расчёт примерный: предполагается, что каждое действие занимает одинаковое время и оплачивается одинаково.</p>
+  </div>
+</section>
 <section id="rewards" class="tab-section hidden">
   <div class="panel">
     <div class="eyebrow">Бонус сообщества</div>
@@ -202,6 +233,39 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
   </div>
 </section>
 
+<section id="promos" class="tab-section hidden">
+  <div class="panel">
+    <div class="eyebrow">Промокоды сообщества</div>
+    <div class="title">Актуальные промокоды</div>
+    <p class="desc">Коды и награды собраны из предоставленного списка. Срок действия и условия могут меняться — проверяй их в игре.</p>
+    <div class="promo-feature">
+      <div class="eyebrow">Промокод автора · поддержи RMRP LIFE</div>
+      <div class="promo-row" style="border:0;padding-bottom:0">
+        <div><div class="promo-code">TKS</div><div class="promo-reward">60 000 ₽ и 2 кейса BMW</div></div>
+        <button type="button" class="btn primary promo-copy" data-copy="TKS">Копировать</button>
+      </div>
+    </div>
+    <div class="promo-row"><div><div class="promo-code">LUCKY</div><div class="promo-reward">Кейс «Счастливый билет»</div></div><button type="button" class="btn secondary promo-copy" data-copy="LUCKY">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">NEW25</div><div class="promo-reward">Кейс «Зимний кейс 2025»</div></div><button type="button" class="btn secondary promo-copy" data-copy="NEW25">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">TAKE777</div><div class="promo-reward">Кейс «Фишек»</div></div><button type="button" class="btn secondary promo-copy" data-copy="TAKE777">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">GETBASE</div><div class="promo-reward">Кейс «Камрюха»</div></div><button type="button" class="btn secondary promo-copy" data-copy="GETBASE">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">NEWCRMP</div><div class="promo-reward">Кейс «Патриот»</div></div><button type="button" class="btn secondary promo-copy" data-copy="NEWCRMP">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">RMRPBONUS2</div><div class="promo-reward">5 000 ₽</div></div><button type="button" class="btn secondary promo-copy" data-copy="RMRPBONUS2">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">STARTMONEY</div><div class="promo-reward">10 000 ₽</div></div><button type="button" class="btn secondary promo-copy" data-copy="STARTMONEY">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">STARTKIT</div><div class="promo-reward">Виски, хот-дог, шоколад, кола</div></div><button type="button" class="btn secondary promo-copy" data-copy="STARTKIT">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">STARTMAT</div><div class="promo-reward">50 материалов</div></div><button type="button" class="btn secondary promo-copy" data-copy="STARTMAT">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">TOPSHOT</div><div class="promo-reward">Уникальный комплект одежды</div></div><button type="button" class="btn secondary promo-copy" data-copy="TOPSHOT">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">DONAT20</div><div class="promo-reward">20 доната</div></div><button type="button" class="btn secondary promo-copy" data-copy="DONAT20">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">DONATVK</div><div class="promo-reward">10 доната</div></div><button type="button" class="btn secondary promo-copy" data-copy="DONATVK">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">INSTA2010</div><div class="promo-reward">Кейс с Жигой и Иксом</div></div><button type="button" class="btn secondary promo-copy" data-copy="INSTA2010">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">INSTA2025</div><div class="promo-reward">Кейс «Новая заначка»</div></div><button type="button" class="btn secondary promo-copy" data-copy="INSTA2025">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">INSTA2030</div><div class="promo-reward">Кейс с Жигой и Иксом</div></div><button type="button" class="btn secondary promo-copy" data-copy="INSTA2030">Копировать</button></div>
+    <div class="promo-row"><div><div class="promo-code">EZCASE</div><div class="promo-reward">Кейс «Гараж Босса»</div></div><button type="button" class="btn secondary promo-copy" data-copy="EZCASE">Копировать</button></div>
+    <p class="note">Важно: это список из присланной картинки, мы не проверяли, работают ли коды сейчас.</p>
+    <div id="promoCopyStatus" class="count" aria-live="polite"></div>
+  </div>
+</section>
+
 <section id="base" class="tab-section hidden">
   <div class="panel">
     <div class="eyebrow">Памятка игрока</div>
@@ -213,12 +277,10 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
     <div class="activity"><b>🤝 Фан-проект</b><p>RMRP LIFE — неофициальный проект сообщества, не связанный с администрацией RMRP.</p></div>
   </div>
 </section>
-
 <footer class="footer">
   RMRP LIFE · FAN PROJECT · BETA<br>
   Цены и доходы примерные, не являются официальными данными сервера.
-</footer> <script>
-'use strict';
+</footer> <script> 'use strict';
 
 const carDB = [
   {"name":"Порш дпс","price":null,"rawPrice":"нет цены"},
@@ -340,8 +402,7 @@ const carDB = [
   {"name":"Пятнашка","price":325000,"rawPrice":"325к"},
   {"name":"2108 Кабрио","price":390000,"rawPrice":"390к"},
   {"name":"Веста Кросс 4х4","price":555000,"rawPrice":"555к"},
-  {"name":"Ока","price":null,"special":"Бесценна","rawPrice":"Бесценна"}
-  ,
+  {"name":"Ока","price":null,"special":"Бесценна","rawPrice":"Бесценна"},
   {"name":"Поршак Кайман 718 ГТ 4 РС","price":650000000,"rawPrice":"650кк"},
   {"name":"Субарь Импреза ВРХ СТИ","price":2500000,"rawPrice":"2.5кк"},
   {"name":"Инфиник КХ 80 Ларте","price":4500000,"rawPrice":"4.5кк"},
@@ -572,6 +633,38 @@ function calculate() {
 
 $('calcBtn').addEventListener('click',calculate);
 
+  function calculateEarnings() {
+  const amount=Number($('earnAmount').value);
+  const minutes=Number($('earnMinutes').value);
+  const hours=Number($('earnHours').value);
+  const box=$('earnResult');
+
+  if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(minutes)||minutes<=0||minutes>1440||!Number.isFinite(hours)||hours<=0||hours>24) {
+    box.innerHTML='<div class="desc">Укажи заработок больше нуля, время от 1 до 1440 минут и игровую сессию от 0,1 до 24 часов.</div>';
+    return;
+  }
+
+  const perHour=amount*60/minutes;
+  const session=perHour*hours;
+  const actions=hours*60/minutes;
+  box.innerHTML=`
+    <small>Примерный заработок за час</small>
+    <strong>${fmt(perHour)} виртов</strong>
+    <div class="desc">
+      За ${hours.toLocaleString('ru-RU')} ч игры: <b class="green">${fmt(session)} виртов</b><br>
+      За одно действие: ${fmt(amount)} виртов<br>
+      Длительность действия: ${fmt(minutes)} мин.<br>
+      Успеешь выполнить примерно ${fmt(actions)} действий
+    </div>`;
+}
+
+$('earnCalcBtn').addEventListener('click',calculateEarnings);
+['earnAmount','earnMinutes','earnHours'].forEach(id=>
+  $(id).addEventListener('keydown',e=>{
+    if(e.key==='Enter') calculateEarnings();
+  })
+);
+
 ['targetPrice','saved','hourly','hoursDay'].forEach(id=>
   $(id).addEventListener('keydown',e=>{
     if(e.key==='Enter') calculate();
@@ -589,12 +682,34 @@ document.querySelectorAll('#rewards input[type=checkbox]').forEach(c=>
   c.addEventListener('change',updateReward)
 );
 
+document.querySelectorAll('.promo-copy').forEach(button => {
+  button.addEventListener('click', async () => {
+    const code = button.dataset.copy;
+    const status = $('promoCopyStatus');
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(code);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = code;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+      status.textContent = 'Промокод ' + code + ' скопирован';
+      button.textContent = 'Скопировано';
+      setTimeout(() => { button.textContent = 'Копировать'; }, 1600);
+    } catch (error) {
+      status.textContent = 'Не удалось скопировать. Код: ' + code;
+    }
+  });
+});
+
 renderCars();
 renderJobs();
 updateReward();
-
-</script>
-
-</body>
-</html>
-
+  
