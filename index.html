@@ -112,6 +112,58 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
   html { scroll-behavior:auto; }
   * { transition:none!important; }
 }
+  /* Исправление карточек промокодов */
+.promo-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.promo-row > div {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.promo-code {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.promo-reward {
+  overflow-wrap: break-word;
+}
+
+.promo-copy {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 115px !important;
+  max-width: 145px !important;
+  white-space: nowrap !important;
+  padding: 12px !important;
+}
+
+.promo-feature {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+}
+
+@media (max-width: 400px) {
+  .promo-row {
+    gap: 8px !important;
+  }
+
+  .promo-copy {
+    min-width: 105px !important;
+    max-width: 115px !important;
+    font-size: 13px !important;
+  }
+}
 </style>
 </head>
 <body>
