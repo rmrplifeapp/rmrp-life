@@ -40,13 +40,14 @@ main { width:min(100%,760px); margin:auto; padding:18px 15px 42px; }
 .eyebrow { font-size:10px; color:var(--green); font-weight:900; letter-spacing:1.7px; text-transform:uppercase; }
 h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; margin:14px 0; }
 .intro { font-size:14px; line-height:1.65; color:var(--muted); max-width:590px; }
-.nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:24px 0 17px; }
-.nav button {
+.nav { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:24px 0 17px; }
+.nav button,.nav a {
   min-width:0; background:#172019; border:1px solid var(--line);
   border-radius:13px; color:#bdc9bb; padding:13px 4px;
   font-size:12px; font-weight:850; transition:.15s;
 }
-.nav button.active { background:var(--green); border-color:var(--green); color:#10170c; }
+.nav button.active,.nav a.active { background:var(--green); border-color:var(--green); color:#10170c; }
+.nav a { display:block; text-align:center; text-decoration:none; }
 .promo-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid #29362a; }
 .promo-row:last-child { border-bottom:0; }
 .promo-code { font-size:14px; font-weight:950; letter-spacing:.3px; color:var(--green); overflow-wrap:anywhere; }
@@ -102,7 +103,7 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
 @media(max-width:420px) {
   main { padding:14px 12px 32px; }
   .nav { gap:5px; }
-  .nav button { font-size:11px; padding:12px 2px; }
+  .nav button,.nav a { font-size:11px; padding:12px 2px; }
   .panel { padding:15px; }
   .grid2 { gap:8px; }
   .job-row { align-items:flex-start; }
@@ -197,6 +198,7 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
   <button type="button" data-tab="rewards">🎁 Награды</button>
   <button type="button" data-tab="promos">🎟️ Коды</button>
   <button type="button" data-tab="base">📍 База</button>
+  <a href="partners.html" aria-label="Поиск напарников">🤝 Напарники</a>
 </nav>
 <section id="cars" class="tab-section">
   <div class="panel">
