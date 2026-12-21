@@ -118,7 +118,8 @@ $('publish').onclick=async()=>{
 async function openChat(listing){
  if(!ready()){status('Войди в аккаунт, чтобы написать игроку.','warn');return}
  activeListing=listing;activeRecipient=listing.owner_id===user.id?null:listing.owner_id;
- $('chatPanel').classList.remove('hidden');$('chatTitle').textContent=listing.job+' · '+listing.server_name+' · '+listing.game_nick;
+ $('chatPanel').classList.remove('hidden');$('chatTitle').textContent=listing.game_nick||'Чат напарников';
+ $('chatSubtitle').textContent=listing.job+' · '+listing.server_name+' · '+(listing.play_time||'Время не указано');
  updateChatComposer();await loadMessages();subscribeMessages();$('chatPanel').scrollIntoView({behavior:'smooth'});
 }
 async function openApplicantThread(senderId){
