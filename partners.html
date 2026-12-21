@@ -159,7 +159,11 @@ $('send').onclick=async()=>{
  try{const {error}=await db.from('partner_messages').insert(row);if(error){$('chatStatus').textContent='Не удалось отправить: '+error.message;$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden');return}
  $('message').value='';$('chatStatus').textContent='Сообщение отправлено.';$('chatStatus').className='status';$('chatStatus').classList.remove('hidden');await loadMessages();}catch(e){$('chatStatus').textContent='Ошибка отправки: '+(e.message||'попробуй ещё раз');$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden')}finally{$('send').disabled=false;$('send').textContent='Отправить'}
 };
-$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});\n$('closeChat').onclick=closeChat;\n$('searchListings').addEventListener('input',()=>renderListings(cachedListings));\n$('nick').value=localStorage.getItem('tks_partner_nick')||'';\n$('nick').addEventListener('input',()=>localStorage.setItem('tks_partner_nick',$('nick').value.trim()));
+$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
+$('closeChat').onclick=closeChat;
+$('searchListings').addEventListener('input',()=>renderListings(cachedListings));
+$('nick').value=localStorage.getItem('tks_partner_nick')||'';
+$('nick').addEventListener('input',()=>localStorage.setItem('tks_partner_nick',$('nick').value.trim()));
 $('filterServer').addEventListener('change',()=>loadListings());
 $('filterJob').addEventListener('change',()=>loadListings());
 init();
