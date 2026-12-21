@@ -39,7 +39,7 @@ main{width:min(100%,760px);margin:auto;padding:18px 15px 42px}.top{display:flex;
 <script>
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SUPABASE_URL=window.RMRP_SUPABASE_URL, SUPABASE_KEY=window.RMRP_SUPABASE_ANON_KEY;
-let db=null,user=null,activeListing=null,activeRecipient=null,chatChannel=null,listChannel=null,inboxRows=[];
+let db=null,user=null,activeListing=null,activeRecipient=null,chatChannel=null,listChannel=null,inboxChannel=null,inboxRows=[];
 
 const configured=!!(window.supabase&&window.RMRP_SUPABASE_URL&&window.RMRP_SUPABASE_ANON_KEY);
 function status(msg,type=''){ $('authState').textContent=msg;$('authState').className='status '+type; }
@@ -66,7 +66,7 @@ async function init(){
   const {data:{session},error}=await db.auth.getSession();
   if(error)throw error;
   user=session?.user||null;authUI();
-  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user){loadListings();loadInbox()}else{$('list').innerHTML='<div class="empty">Войди в аккаунт, чтобы пользоваться поиском.</div>';closeChat();inboxRows=[];$('conversationList').innerHTML='<div class="empty">Войди, чтобы увидеть свои диалоги.</div>'}});
+  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user){loadListings();loadInbox();startInboxRealtime()}else{if(inboxChannel){db.removeChannel(inboxChannel);inboxChannel=null}$('list').innerHTML='<div class="empty">Войди в аккаунт, чтобы пользоваться поиском.</div>';closeChat();inboxRows=[];$('conversationList').innerHTML='<div class="empty">Войди, чтобы увидеть свои диалоги.</div>'}});
   if(user)await loadInbox();
   await loadListings();
   listChannel=db.channel('partner-listings-live').on('postgres_changes',{event:'*',schema:'public',table:'partner_listings'},()=>loadListings()).subscribe();
@@ -138,7 +138,7 @@ function updateChatComposer(){
  $('chatHint').textContent=ownerView?'Выбери игрока из откликов в диалогах, чтобы ответить ему.':'';
 }
 function closeChat(){activeListing=null;activeRecipient=null;if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}$('chatPanel').classList.add('hidden')}
-async function loadInbox(){
+function startInboxRealtime(){if(inboxChannel)db.removeChannel(inboxChannel);if(!user)return;inboxChannel=db.channel('tks-inbox-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'partner_messages'},payload=>{const m=payload.new||{};if(m.sender_id===user.id||m.recipient_id===user.id){loadInbox();if(activeListing&&m.listing_id===activeListing.id)loadMessages()}}).subscribe()}\nasync function loadInbox(){
  if(!db||!user)return;
  const {data,error}=await db.from('partner_messages').select('*').or('sender_id.eq.'+user.id+',recipient_id.eq.'+user.id).order('created_at',{ascending:false}).limit(300);
  if(error){$('conversationList').innerHTML='<div class="empty">Не удалось загрузить диалоги. Попробуй обновить список.</div>';return}
