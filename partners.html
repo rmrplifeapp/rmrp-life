@@ -1,51 +1,107 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b100c"><title>Поиск напарников — RMRP LIFE</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b100c"><meta name="description" content="Найди напарника для совместной работы на RMRP."><title>Напарники — RMRP LIFE</title>
 <style>
 :root{--bg:#0b100c;--panel:#141b15;--line:#2c3b2d;--green:#a6ff4d;--text:#f1f6ef;--muted:#a0aea0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#20331d 0,#0b100c 55%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-main{width:min(100%,760px);margin:auto;padding:18px 15px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 25px}.logo{font-weight:950;letter-spacing:1px;font-size:21px}.logo span,.green{color:var(--green)}a{color:var(--green);text-decoration:none}.back{font-size:13px;font-weight:800}.eyebrow{font-size:10px;color:var(--green);font-weight:900;letter-spacing:1.7px;text-transform:uppercase}h1{font-size:clamp(30px,7vw,44px);line-height:1;letter-spacing:-1.3px;margin:12px 0}.intro{font-size:14px;line-height:1.6;color:var(--muted)}.panel{background:linear-gradient(145deg,rgba(26,37,27,.98),rgba(16,22,17,.98));border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 12px 36px #0002}.title{font-size:20px;font-weight:900;margin:6px 0 12px}.field{display:block;margin:12px 0}.field span{display:block;color:#c8d3c6;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#0a100b;border:1px solid #354536;color:var(--text);padding:13px;border-radius:12px;font:inherit;font-size:14px;outline:none}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:13px 15px;font-size:14px;font-weight:900;width:100%;cursor:pointer}.primary{background:var(--green);color:#11170d}.secondary{background:#222e23;color:var(--text);border:1px solid #3a493b}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px 0;border-bottom:1px solid #29362a}.card:last-child{border-bottom:0}.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.job{font-weight:900}.server{font-size:11px;color:var(--green);background:#20311f;border:1px solid #405a36;border-radius:99px;padding:5px 8px}.meta{font-size:12px;color:var(--muted);margin:7px 0;line-height:1.5}.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1}.empty{color:var(--muted);font-size:13px;padding:14px 0}.notice{font-size:11px;color:#d9c99a;background:#262113;border:1px solid #5b4a26;padding:11px;border-radius:12px;line-height:1.5;margin-top:12px}.hidden{display:none!important}.chatbox{height:240px;overflow:auto;background:#0a100b;border:1px solid #354536;border-radius:12px;padding:12px;margin:10px 0}.msg{background:#1c2a1d;border-radius:12px;padding:9px 11px;margin:8px 0;font-size:13px;max-width:90%;overflow-wrap:anywhere}.msg.mine{margin-left:auto;background:#29421e}.small{font-size:11px;color:var(--muted)}@media(max-width:420px){main{padding:14px 12px 30px}.panel{padding:14px}.grid,.filters{gap:7px}}
+main{width:min(100%,760px);margin:auto;padding:18px 15px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 25px}.logo{font-weight:950;letter-spacing:1px;font-size:21px}.logo span,.green{color:var(--green)}a{color:var(--green);text-decoration:none}.back{font-size:13px;font-weight:800}.eyebrow{font-size:10px;color:var(--green);font-weight:900;letter-spacing:1.7px;text-transform:uppercase}h1{font-size:clamp(30px,7vw,44px);line-height:1;letter-spacing:-1.3px;margin:12px 0}.intro{font-size:14px;line-height:1.6;color:var(--muted)}.panel{background:linear-gradient(145deg,rgba(26,37,27,.98),rgba(16,22,17,.98));border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 12px 36px #0002}.title{font-size:20px;font-weight:900;margin:6px 0 12px}.field{display:block;margin:12px 0}.field span{display:block;color:#c8d3c6;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#0a100b;border:1px solid #354536;color:var(--text);padding:13px;border-radius:12px;font:inherit;font-size:14px;outline:none}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.grid,.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:13px 15px;font-size:14px;font-weight:900;width:100%;cursor:pointer}.primary{background:var(--green);color:#11170d}.secondary{background:#222e23;color:var(--text);border:1px solid #3a493b}.card{padding:14px 0;border-bottom:1px solid #29362a}.card:last-child{border-bottom:0}.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.job{font-weight:900}.server{font-size:11px;color:var(--green);background:#20311f;border:1px solid #405a36;border-radius:99px;padding:5px 8px}.meta{font-size:12px;color:var(--muted);margin:7px 0;line-height:1.5}.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1}.empty{color:var(--muted);font-size:13px;padding:14px 0}.notice{font-size:11px;color:#d9c99a;background:#262113;border:1px solid #5b4a26;padding:11px;border-radius:12px;line-height:1.5;margin-top:12px}.hidden{display:none!important}.chatbox{height:260px;overflow:auto;background:#0a100b;border:1px solid #354536;border-radius:12px;padding:12px;margin:10px 0}.msg{background:#1c2a1d;border-radius:12px;padding:9px 11px;margin:8px 0;font-size:13px;max-width:90%;overflow-wrap:anywhere}.msg.mine{margin-left:auto;background:#29421e}.small{font-size:11px;color:var(--muted);line-height:1.5}.status{font-size:12px;padding:9px 11px;border-radius:10px;background:#1a271b;color:#b9dcae;margin:10px 0}.status.error{background:#321d1b;color:#ffc1b7}.status.warn{background:#2b2618;color:#f0d99c}.pill{font-size:10px;color:#b8d5ae;border:1px solid #3b5439;border-radius:30px;padding:4px 8px}.authline{display:flex;align-items:center;justify-content:space-between;gap:10px}.authline .btn{width:auto;padding:9px 12px;font-size:12px}@media(max-width:420px){main{padding:14px 12px 30px}.panel{padding:14px}.grid,.filters{gap:7px}}
 </style></head><body><main>
 <header class="top"><div class="logo">RMRP <span>LIFE</span></div><a class="back" href="index.html">← Назад</a></header>
 <div class="eyebrow">Командная игра</div><h1>НАЙДИ СВОЕГО<br><span class="green">НАПАРНИКА.</span></h1>
-<p class="intro">Ищи игроков для совместной работы на любом сервере RMRP. Выбирай профессию, указывай сервер и собирай команду.</p>
+<p class="intro">Общий поиск игроков для совместной работы на всех серверах RMRP. Создавай команду и общайся с другими игроками прямо здесь.</p>
+<div class="panel"><div class="eyebrow">Аккаунт</div><div class="title">Вход в RMRP LIFE</div>
+<div id="authState" class="status">Проверяем подключение…</div>
+<div id="authControls"><label class="field"><span>Твоя электронная почта</span><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></label><button class="btn primary" id="login">Получить ссылку для входа</button><p class="small">Отправим одноразовую ссылку на почту. Пароль на сайте RMRP LIFE не нужен.</p></div>
+<div id="signedIn" class="hidden authline"><span id="userLabel" class="small"></span><button class="btn secondary" id="logout">Выйти</button></div>
+</div>
 <div class="panel"><div class="eyebrow">Поиск команды</div><div class="title">Найти напарников</div>
 <div class="filters"><label class="field"><span>Сервер</span><input id="filterServer" placeholder="Все серверы"></label><label class="field"><span>Работа</span><select id="filterJob"><option value="">Все совместные работы</option><option>Мусоровоз</option><option>Курьер</option><option>Инкассатор</option></select></label></div>
-<div id="list"></div></div>
+<div id="list"><div class="empty">Сначала подключаем общую базу…</div></div></div>
 <div class="panel"><div class="eyebrow">Создать поиск</div><div class="title">Набрать команду</div>
-<label class="field"><span>Твой игровой ник</span><input id="nick" maxlength="24" placeholder="Например: Player_Name"></label>
-<div class="grid"><label class="field"><span>Сервер RMRP</span><input id="server" maxlength="40" placeholder="Название сервера" required></label>
+<label class="field"><span>Твой игровой ник</span><input id="nick" maxlength="32" placeholder="Например: Player_Name"></label>
+<div class="grid"><label class="field"><span>Сервер RMRP</span><input id="server" maxlength="50" placeholder="Название сервера"></label>
 <label class="field"><span>Работа</span><select id="job"><option>Мусоровоз</option><option>Курьер</option><option>Инкассатор</option></select></label></div>
 <div class="grid"><label class="field"><span>Всего игроков в команде</span><select id="size"><option value="2">2 человека</option><option value="3">3 человека</option><option value="4">4 человека</option></select></label>
 <label class="field"><span>Сколько мест свободно</span><select id="slots"><option value="1">1 место</option><option value="2">2 места</option><option value="3">3 места</option></select></label></div>
-<label class="field"><span>Когда играешь</span><input id="when" maxlength="50" placeholder="Например: сейчас, вечером, после 20:00"></label>
-<label class="field"><span>Комментарий</span><textarea id="about" maxlength="220" placeholder="Условия, требования к напарнику..."></textarea></label>
+<label class="field"><span>Когда играешь</span><input id="when" maxlength="60" placeholder="Например: сейчас, вечером, после 20:00"></label>
+<label class="field"><span>Комментарий</span><textarea id="about" maxlength="300" placeholder="Условия, требования к напарнику..."></textarea></label>
 <button class="btn primary" id="publish">Опубликовать поиск</button>
-<p class="small">Можно указать 2–4 человека. Дальнобойщик не включён: по твоему уточнению эта работа одиночная.</p></div>
-<div class="panel hidden" id="chatPanel"><div class="eyebrow">Переписка</div><div class="title" id="chatTitle">Чат команды</div><div class="chatbox" id="messages"></div><label class="field"><span>Сообщение</span><input id="message" maxlength="300" placeholder="Напиши напарнику..."></label><button class="btn primary" id="send">Отправить</button></div>
-<div class="notice"><b>Важно:</b> это первая демонстрационная версия. Поиски и сообщения сохраняются только в браузере на этом устройстве. Другие игроки их пока не увидят. Для общего чата между всеми игроками подключим серверную базу данных и авторизацию.</div>
+<p class="small">Доступные совместные работы: мусоровоз, курьер, инкассатор. Дальнобойщик не включён.</p></div>
+<div class="panel hidden" id="chatPanel"><div class="eyebrow">Личная переписка</div><div class="title" id="chatTitle">Чат команды</div><div class="chatbox" id="messages"></div><label class="field"><span>Сообщение</span><input id="message" maxlength="1000" placeholder="Напиши напарнику…"></label><button class="btn primary" id="send">Отправить</button></div>
+<div class="notice"><b>Защита:</b> сообщения доступны только участникам переписки. Объявления доступны всем посетителям. Не указывай пароли от игры, реальные адреса или личные данные.</div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
-const $=id=>document.getElementById(id), KEY='rmrpLifePartnerPostsV1', MSG='rmrpLifePartnerMessagesV1';
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const demo=[
-{id:'demo1',nick:'Demo_Player',server:'Тверской',job:'Мусоровоз',size:2,slots:1,when:'Сейчас',about:'Ищу второго игрока, поедем работать вместе.',demo:true},
-{id:'demo2',nick:'Fast_Courier',server:'Арбат',job:'Курьер',size:2,slots:1,when:'Вечером',about:'Нужен напарник для совместных доставок.',demo:true},
-{id:'demo3',nick:'Cash_Team',server:'Тверской',job:'Инкассатор',size:3,slots:2,when:'После 20:00',about:'Собираем команду, пишите.',demo:true}
-];
-let activeChat=null;
-function posts(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
-function savePosts(a){localStorage.setItem(KEY,JSON.stringify(a))}
-function render(){
- const s=$('filterServer').value.trim().toLowerCase(), j=$('filterJob').value;
- const all=[...posts(),...demo].filter(p=>(!s||p.server.toLowerCase().includes(s))&&(!j||p.job===j));
- $('list').innerHTML=all.length?all.map(p=>'<div class="card"><div class="cardtop"><div class="job">'+esc(p.job)+'</div><span class="server">'+esc(p.server)+'</span></div><div class="meta">Игрок: <b>'+esc(p.nick)+'</b> · Команда: '+p.size+' чел. · Свободно мест: '+p.slots+'<br>Время: '+esc(p.when||'Не указано')+(p.demo?' · пример':'')+'</div><div class="meta">'+esc(p.about||'Без комментария')+'</div><div class="actions"><button class="btn secondary" data-chat="'+esc(p.id)+'">Открыть чат</button>'+(p.demo?'':'<button class="btn secondary" data-del="'+esc(p.id)+'">Удалить</button>')+'</div></div>').join(''):'<div class="empty">По этому фильтру поисков пока нет.</div>';
- document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat,all.find(p=>p.id===b.dataset.chat)));
- document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{savePosts(posts().filter(p=>p.id!==b.dataset.del));render()});
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const URL=window.RMRP_SUPABASE_URL, KEY=window.RMRP_SUPABASE_ANON_KEY;
+let db=null,user=null,activeListing=null,activeRecipient=null,chatChannel=null,listChannel=null;
+const configured=window.supabase&&URL&&KEY&&!URL.includes('ВСТАВЬТЕ_')&&!KEY.includes('ВСТАВЬТЕ_');
+function status(msg,type=''){ $('authState').textContent=msg;$('authState').className='status '+type; }
+function ready(){return !!db&&!!user}
+async function init(){
+ if(!configured){status('База ещё не настроена. Добавьте URL проекта и публичный ключ в supabase-config.js, затем выполните supabase/schema.sql.','warn');$('list').innerHTML='<div class="empty">Общая база пока не подключена.</div>';return}
+ db=window.supabase.createClient(URL,KEY);
+ const {data:{session}}=await db.auth.getSession();user=session?.user||null;authUI();
+ db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user)loadListings();else{$('list').innerHTML='<div class="empty">Войдите, чтобы пользоваться поиском.</div>';closeChat()}});
+ await loadListings();
+ listChannel=db.channel('partner-listings-live').on('postgres_changes',{event:'*',schema:'public',table:'partner_listings'},()=>loadListings()).subscribe();
 }
-function openChat(id,p){activeChat=id;$('chatPanel').classList.remove('hidden');$('chatTitle').textContent=p.job+' · '+p.server+' · '+p.nick;renderMessages();$('chatPanel').scrollIntoView({behavior:'smooth',block:'start'})}
-function renderMessages(){let data={};try{data=JSON.parse(localStorage.getItem(MSG)||'{}')}catch(e){}const arr=data[activeChat]||[];$('messages').innerHTML=arr.length?arr.map(m=>'<div class="msg '+(m.mine?'mine':'')+'"><b>'+esc(m.nick)+'</b><br>'+esc(m.text)+'</div>').join(''):'<div class="empty">Пока сообщений нет. Напиши первым!</div>';$('messages').scrollTop=$('messages').scrollHeight}
-$('publish').onclick=()=>{const nick=$('nick').value.trim(),server=$('server').value.trim(),size=Number($('size').value),slots=Number($('slots').value);if(!nick||!server){alert('Укажи игровой ник и сервер.');return}if(slots>=size){alert('Свободных мест должно быть меньше общего размера команды.');return}const a=posts();a.unshift({id:'p'+Date.now(),nick,server,job:$('job').value,size,slots,when:$('when').value.trim(),about:$('about').value.trim(),demo:false});savePosts(a);$('about').value='';render();$('filterServer').value=server;$('filterJob').value=$('job').value;render();$('list').scrollIntoView({behavior:'smooth'})};
-$('send').onclick=()=>{const text=$('message').value.trim();if(!text||!activeChat)return;let data={};try{data=JSON.parse(localStorage.getItem(MSG)||'{}')}catch(e){}data[activeChat]=data[activeChat]||[];data[activeChat].push({nick:$('nick').value.trim()||'Я',text,mine:true});localStorage.setItem(MSG,JSON.stringify(data));$('message').value='';renderMessages()};
+function authUI(){
+ $('authControls').classList.toggle('hidden',!!user);$('signedIn').classList.toggle('hidden',!user);
+ if(user){$('userLabel').textContent='Вы вошли: '+(user.email||'аккаунт');status('Вы вошли. Теперь можно создавать поиски и писать игрокам.');}
+ else if(configured)status('Войдите по ссылке из письма, чтобы создавать объявления и писать игрокам.');
+}
+$('login').onclick=async()=>{if(!db)return;const email=$('email').value.trim();if(!email){status('Введи адрес электронной почты.','error');return}const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error)status(error.message,'error');else status('Письмо отправлено. Открой ссылку в этом письме на этом устройстве.');};
+$('logout').onclick=async()=>{await db.auth.signOut();};
+async function loadListings(){
+ if(!db)return;
+ const server=$('filterServer').value.trim(),job=$('filterJob').value;
+ let q=db.from('partner_listings').select('*').eq('status','open').order('created_at',{ascending:false}).limit(100);
+ if(server)q=q.ilike('server_name','%'+server+'%');if(job)q=q.eq('job',job);
+ const {data,error}=await q;if(error){$('list').innerHTML='<div class="empty">Не удалось загрузить объявления: '+esc(error.message)+'</div>';return}
+ renderListings(data||[]);
+}
+function renderListings(rows){
+ $('list').innerHTML=rows.length?rows.map(p=>'<div class="card"><div class="cardtop"><div class="job">'+esc(p.job)+'</div><span class="server">'+esc(p.server_name)+'</span></div><div class="meta">Игрок: <b>'+esc(p.game_nick)+'</b> · Команда: '+p.team_size+' чел. · Свободно мест: '+p.slots_open+'<br>Время: '+esc(p.play_time||'Не указано')+'</div><div class="meta">'+esc(p.description||'Без комментария')+'</div><div class="actions"><button class="btn secondary" data-chat="'+p.id+'">Написать</button>'+(user&&p.owner_id===user.id?'<button class="btn secondary" data-close="'+p.id+'">Закрыть поиск</button>':'')+'</div></div>').join(''):'<div class="empty">Пока нет активных поисков. Создай первый!</div>';
+ document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(rows.find(p=>p.id===b.dataset.chat)));
+ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeListing(b.dataset.close));
+}
+async function closeListing(id){const {error}=await db.from('partner_listings').update({status:'closed'}).eq('id',id);if(error)alert(error.message);else loadListings()}
+$('publish').onclick=async()=>{
+ if(!ready()){status('Сначала войди в аккаунт.','warn');return}
+ const game_nick=$('nick').value.trim(),server_name=$('server').value.trim(),team_size=Number($('size').value),slots_open=Number($('slots').value);
+ if(game_nick.length<2||!server_name){alert('Укажи игровой ник и сервер.');return}
+ if(slots_open>=team_size){alert('Свободных мест должно быть меньше общего размера команды.');return}
+ const row={owner_id:user.id,game_nick,server_name,job:$('job').value,team_size,slots_open,play_time:$('when').value.trim(),description:$('about').value.trim()};
+ const {error}=await db.from('partner_listings').insert(row);if(error){status('Не удалось опубликовать: '+error.message,'error');return}
+ $('about').value='';$('filterServer').value=server_name;$('filterJob').value=row.job;await loadListings();$('list').scrollIntoView({behavior:'smooth'});
+};
+async function openChat(listing){
+ if(!ready()){status('Войди в аккаунт, чтобы написать игроку.','warn');return}
+ if(listing.owner_id===user.id){status('Это твоё объявление. Другие игроки могут написать тебе через него.');}
+ activeListing=listing;activeRecipient=listing.owner_id===user.id?null:listing.owner_id;
+ if(listing.owner_id===user.id){status('Чтобы открыть входящие сообщения, нажми на объявление после первого отклика.','warn');}
+ $('chatPanel').classList.remove('hidden');$('chatTitle').textContent=listing.job+' · '+listing.server_name+' · '+listing.game_nick;
+ await loadMessages();subscribeMessages();$('chatPanel').scrollIntoView({behavior:'smooth'});
+}
+function closeChat(){activeListing=null;activeRecipient=null;if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}$('chatPanel').classList.add('hidden')}
+async function loadMessages(){
+ if(!activeListing||!user)return;
+ let q=db.from('partner_messages').select('*').eq('listing_id',activeListing.id).order('created_at',{ascending:true}).limit(200);
+ const {data,error}=await q;if(error){$('messages').innerHTML='<div class="empty">'+esc(error.message)+'</div>';return}
+ const rows=(data||[]).filter(m=>m.sender_id===user.id||m.recipient_id===user.id);
+ $('messages').innerHTML=rows.length?rows.map(m=>'<div class="msg '+(m.sender_id===user.id?'mine':'')+'"><b>'+esc(m.game_nick)+'</b><br>'+esc(m.body)+'</div>').join(''):'<div class="empty">Начни переписку первым. Сообщения увидят только её участники.</div>';
+ $('messages').scrollTop=$('messages').scrollHeight;
+}
+function subscribeMessages(){if(chatChannel)db.removeChannel(chatChannel);chatChannel=db.channel('partner-chat-'+activeListing.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'partner_messages',filter:'listing_id=eq.'+activeListing.id},()=>loadMessages()).subscribe()}
+$('send').onclick=async()=>{
+ if(!ready()||!activeListing)return;const body=$('message').value.trim();if(!body)return;
+ let recipient_id=activeRecipient;
+ if(!recipient_id){status('Чтобы ответить на входящее сообщение, открой его переписку из списка сообщений.','warn');return}
+ const row={listing_id:activeListing.id,sender_id:user.id,recipient_id,game_nick:$('nick').value.trim()||user.user_metadata?.game_nick||user.email.split('@')[0],body};
+ const {error}=await db.from('partner_messages').insert(row);if(error){status('Не удалось отправить: '+error.message,'error');return}
+ $('message').value='';await loadMessages();
+};
 $('message').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
-$('filterServer').addEventListener('input',render);$('filterJob').addEventListener('change',render);render();
+$('filterServer').addEventListener('input',()=>loadListings());$('filterJob').addEventListener('change',()=>loadListings());
+init();
 </script></body></html>
