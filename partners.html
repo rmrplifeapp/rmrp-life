@@ -148,7 +148,7 @@ async function loadInbox(){
   const other=m.sender_id===user.id?m.recipient_id:m.sender_id;
   if(!other)continue;
   const key=m.listing_id+'_'+other;
-  if(!grouped.has(key))grouped.set(key,{listing_id:m.listing_id,other_id:other,last:m,otherName:m.sender_id===user.id?'':(m.game_nick||'')});
+  if(!grouped.has(key))grouped.set(key,{listing_id:m.listing_id,other_id:other,last:m,otherName:m.sender_id===user.id?'':(m.game_nick||'')});else if(m.sender_id!==user.id&&!grouped.get(key).otherName)grouped.get(key).otherName=m.game_nick||'';
  }
  const rows=[...grouped.values()],ids=[...new Set(rows.map(x=>x.listing_id))];
  let listings=[];
