@@ -20,12 +20,12 @@ main{width:min(100%,760px);margin:auto;padding:18px 15px 42px}.top{display:flex;
 <label class="field"><span>Твой игровой ник</span><input id="nick" maxlength="32" placeholder="Например: Player_Name"></label>
 <label class="field"><span>Сервер RMRP</span><select id="server"><option>Арбат</option><option>Рублёвка</option><option>Патрики</option><option>Тверской</option><option>Кутузовский</option><option>Лубянка</option><option>Таганский</option></select></label><label class="field"><span>Работа</span><select id="job"><option>Мусоровоз</option><option>Курьер</option><option>Инкассатор</option></select></label>
 <div class="grid"><label class="field"><span>Всего игроков в команде</span><select id="size"><option value="2">2 человека</option><option value="3">3 человека</option><option value="4">4 человека</option></select></label>
-<label class="field"><span>Сколько мест свободно</span><select id="slots"><option value="1">1 место</option><option value="2">2 места</option><option value="3">3 места</option></select></label></div>
+</div>
 <label class="field"><span>Когда играешь</span><input id="when" maxlength="60" placeholder="Например: сейчас, вечером, после 20:00"></label>
 <label class="field"><span>Комментарий</span><textarea id="about" maxlength="300" placeholder="Условия, требования к напарнику..."></textarea></label>
 <button class="btn primary" id="publish">Опубликовать поиск</button>
 <p class="small">Доступные совместные работы: мусоровоз, курьер, инкассатор. Дальнобойщик не включён.</p></div>
-<div class="panel hidden" id="chatPanel"><div class="eyebrow">Личная переписка</div><div class="title" id="chatTitle">Чат команды</div><div class="chatbox" id="messages"></div><label class="field"><span>Сообщение</span><input id="message" maxlength="1000" placeholder="Напиши напарнику…"></label><button class="btn primary" id="send">Отправить</button></div>
+<div class="panel hidden" id="chatPanel"><div class="eyebrow">Личная переписка</div><div class="title" id="chatTitle">Чат команды</div><div class="chatbox" id="messages"></div><div id="chatComposer"><label class="field"><span>Сообщение</span><input id="message" maxlength="1000" placeholder="Напиши напарнику…"></label><button class="btn primary" id="send">Отправить</button></div><div id="chatHint" class="empty hidden"></div><div id="chatStatus" class="status hidden"></div></div>
 <div class="notice"><b>Защита:</b> сообщения доступны только участникам переписки. Объявления доступны всем посетителям. Не указывай пароли от игры, реальные адреса или личные данные.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
@@ -66,16 +66,16 @@ async function loadListings(){
  renderListings(data||[]);
 }
 function renderListings(rows){
- $('list').innerHTML=rows.length?rows.map(p=>'<div class="card"><div class="cardtop"><div class="job">'+esc(p.job)+'</div><span class="server">'+esc(p.server_name)+'</span></div><div class="meta">Игрок: <b>'+esc(p.game_nick)+'</b> · Команда: '+p.team_size+' чел. · Свободно мест: '+p.slots_open+'<br>Время: '+esc(p.play_time||'Не указано')+'</div><div class="meta">'+esc(p.description||'Без комментария')+'</div><div class="actions"><button class="btn secondary" data-chat="'+p.id+'">Написать</button>'+(user&&p.owner_id===user.id?'<button class="btn secondary" data-close="'+p.id+'">Закрыть поиск</button>':'')+'</div></div>').join(''):'<div class="empty">Пока нет активных поисков. Создай первый!</div>';
+ $('list').innerHTML=rows.length?rows.map(p=>'<div class="card"><div class="cardtop"><div class="job">'+esc(p.job)+'</div><span class="server">'+esc(p.server_name)+'</span></div><div class="meta">Игрок: <b>'+esc(p.game_nick)+'</b> · Команда: '+p.team_size+' чел. +'<br>Время: '+esc(p.play_time||'Не указано')+'</div><div class="meta">'+esc(p.description||'Без комментария')+'</div><div class="actions"><button class="btn secondary" data-chat="'+p.id+'">'+(user&&p.owner_id===user.id?'Отклики':'Написать')+'</button>'+(user&&p.owner_id===user.id?'<button class="btn secondary" data-close="'+p.id+'">Закрыть поиск</button>':'')+'</div></div>').join(''):'<div class="empty">Пока нет активных поисков. Создай первый!</div>';
  document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(rows.find(p=>p.id===b.dataset.chat)));
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeListing(b.dataset.close));
 }
 async function closeListing(id){const {error}=await db.from('partner_listings').update({status:'closed'}).eq('id',id);if(error)alert(error.message);else loadListings()}
 $('publish').onclick=async()=>{
  if(!ready()){status('Сначала войди в аккаунт.','warn');return}
- const game_nick=$('nick').value.trim(),server_name=$('server').value,team_size=Number($('size').value),slots_open=Number($('slots').value);
+ const game_nick=$('nick').value.trim(),server_name=$('server').value,team_size=Number($('size').value),slots_open=Number($('size').value)-1;
  if(game_nick.length<2||!server_name){alert('Укажи игровой ник и сервер.');return}
- if(slots_open>=team_size){alert('Свободных мест должно быть меньше общего размера команды.');return}
+ 
  const row={owner_id:user.id,game_nick,server_name,job:$('job').value,team_size,slots_open,play_time:$('when').value.trim(),description:$('about').value.trim()};
  const {error}=await db.from('partner_listings').insert(row);if(error){status('Не удалось опубликовать: '+error.message,'error');return}
  $('about').value='';$('filterServer').value=server_name;$('filterJob').value=row.job;await loadListings();$('list').scrollIntoView({behavior:'smooth'});
@@ -84,16 +84,17 @@ async function openChat(listing){
  if(!ready()){status('Войди в аккаунт, чтобы написать игроку.','warn');return}
  activeListing=listing;activeRecipient=listing.owner_id===user.id?null:listing.owner_id;
  $('chatPanel').classList.remove('hidden');$('chatTitle').textContent=listing.job+' · '+listing.server_name+' · '+listing.game_nick;
- await loadMessages();subscribeMessages();$('chatPanel').scrollIntoView({behavior:'smooth'});
+ updateChatComposer();await loadMessages();subscribeMessages();$('chatPanel').scrollIntoView({behavior:'smooth'});
 }
 async function openApplicantThread(senderId){
- activeRecipient=senderId;
+ activeRecipient=senderId;updateChatComposer();
  const {data,error}=await db.from('partner_messages').select('*').eq('listing_id',activeListing.id).order('created_at',{ascending:true}).limit(200);
  if(error){status(error.message,'error');return}
  const rows=(data||[]).filter(m=>(m.sender_id===senderId&&m.recipient_id===user.id)||(m.sender_id===user.id&&m.recipient_id===senderId));
  renderMessageRows(rows);
  $('chatTitle').textContent=activeListing.job+' · переписка с игроком';
 }
+function updateChatComposer(){const ownerView=!!activeListing&&activeListing.owner_id===user?.id&&!activeRecipient;$('chatComposer').classList.toggle('hidden',ownerView);$('chatHint').classList.toggle('hidden',!ownerView);$('chatHint').textContent=ownerView?'Здесь появятся отклики игроков. Выбери игрока в списке выше, чтобы открыть личную переписку.':'';}
 function closeChat(){activeListing=null;activeRecipient=null;if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}$('chatPanel').classList.add('hidden')}
 async function loadMessages(){
  if(!activeListing||!user)return;
@@ -117,10 +118,11 @@ function subscribeMessages(){if(chatChannel)db.removeChannel(chatChannel);chatCh
 $('send').onclick=async()=>{
  if(!ready()||!activeListing)return;const body=$('message').value.trim();if(!body)return;
  let recipient_id=activeRecipient;
- if(!recipient_id){status('Чтобы ответить на входящее сообщение, открой его переписку из списка сообщений.','warn');return}
+ if(!recipient_id){$('chatStatus').textContent='Сначала выбери игрока из откликов.';$('chatStatus').className='status warn';$('chatStatus').classList.remove('hidden');return}
  const row={listing_id:activeListing.id,sender_id:user.id,recipient_id,game_nick:$('nick').value.trim()||user.user_metadata?.game_nick||user.email.split('@')[0],body};
- const {error}=await db.from('partner_messages').insert(row);if(error){status('Не удалось отправить: '+error.message,'error');return}
- $('message').value='';await loadMessages();
+ $('send').disabled=true;$('send').textContent='Отправляем…';
+ try{const {error}=await db.from('partner_messages').insert(row);if(error){$('chatStatus').textContent='Не удалось отправить: '+error.message;$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden');return}
+ $('message').value='';$('chatStatus').textContent='Сообщение отправлено.';$('chatStatus').className='status';$('chatStatus').classList.remove('hidden');await loadMessages();}catch(e){$('chatStatus').textContent='Ошибка отправки: '+(e.message||'попробуй ещё раз');$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden')}finally{$('send').disabled=false;$('send').textContent='Отправить'}
 };
 $('message').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
 $('filterServer').addEventListener('change',()=>loadListings());
