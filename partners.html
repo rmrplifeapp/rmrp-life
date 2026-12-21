@@ -66,7 +66,7 @@ async function loadListings(){
  renderListings(data||[]);
 }
 function renderListings(rows){
- $('list').innerHTML=rows.length?rows.map(p=>'<div class="card"><div class="cardtop"><div class="job">'+esc(p.job)+'</div><span class="server">'+esc(p.server_name)+'</span></div><div class="meta">Игрок: <b>'+esc(p.game_nick)+'</b> · Команда: '+p.team_size+' чел. +'<br>Время: '+esc(p.play_time||'Не указано')+'</div><div class="meta">'+esc(p.description||'Без комментария')+'</div><div class="actions"><button class="btn secondary" data-chat="'+p.id+'">'+(user&&p.owner_id===user.id?'Отклики':'Написать')+'</button>'+(user&&p.owner_id===user.id?'<button class="btn secondary" data-close="'+p.id+'">Закрыть поиск</button>':'')+'</div></div>').join(''):'<div class="empty">Пока нет активных поисков. Создай первый!</div>';
+ $('list').innerHTML=rows.length?rows.map(p=>'<div class="card"><div class="cardtop"><div class="job">'+esc(p.job)+'</div><span class="server">'+esc(p.server_name)+'</span></div><div class="meta">Игрок: <b>'+esc(p.game_nick)+'</b> · Команда: '+p.team_size+' чел.<br>Время: '+esc(p.play_time||'Не указано')+'</div><div class="meta">'+esc(p.description||'Без комментария')+'</div><div class="actions"><button class="btn secondary" data-chat="'+p.id+'">'+(user&&p.owner_id===user.id?'Отклики':'Написать')+'</button>'+(user&&p.owner_id===user.id?'<button class="btn secondary" data-close="'+p.id+'">Закрыть поиск</button>':'')+'</div></div>').join(''):'<div class="empty">Пока нет активных поисков. Создай первый!</div>';
  document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(rows.find(p=>p.id===b.dataset.chat)));
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeListing(b.dataset.close));
 }
