@@ -66,7 +66,8 @@ async function init(){
   const {data:{session},error}=await db.auth.getSession();
   if(error)throw error;
   user=session?.user||null;authUI();
-  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user)loadListings();else{$('list').innerHTML='<div class="empty">Войди в аккаунт, чтобы пользоваться поиском.</div>';closeChat()}});
+  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user){loadListings();loadInbox()}else{$('list').innerHTML='<div class="empty">Войди в аккаунт, чтобы пользоваться поиском.</div>';closeChat();inboxRows=[];$('conversationList').innerHTML='<div class="empty">Войди, чтобы увидеть свои диалоги.</div>'}});
+  if(user)await loadInbox();
   await loadListings();
   listChannel=db.channel('partner-listings-live').on('postgres_changes',{event:'*',schema:'public',table:'partner_listings'},()=>loadListings()).subscribe();
  }catch(e){db=null;status('Ошибка подключения к Supabase: '+(e.message||'неизвестная ошибка'),'error');$('list').innerHTML='<div class="empty">Не удалось подключиться к общей базе.</div>';}
@@ -190,7 +191,7 @@ function renderMessageRows(rows){
  $('messages').innerHTML=rows.length?rows.map(m=>'<div class="msg '+(m.sender_id===user.id?'mine':'')+'"><b>'+esc(m.game_nick||'Игрок')+'</b>'+esc(m.body)+'<time>'+esc(fmt(m.created_at))+'</time></div>').join(''):'<div class="empty">Пока сообщений нет. Напиши первым — договоритесь о совместной игре.</div>';
  $('messages').scrollTop=$('messages').scrollHeight;
 }
-function subscribeMessages(){if(chatChannel)db.removeChannel(chatChannel);chatChannel=db.channel('partner-chat-'+activeListing.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'partner_messages',filter:'listing_id=eq.'+activeListing.id},()=>loadMessages()).subscribe()}
+function subscribeMessages(){if(chatChannel)db.removeChannel(chatChannel);chatChannel=db.channel('partner-chat-'+activeListing.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'partner_messages',filter:'listing_id=eq.'+activeListing.id},()=>{loadMessages();loadInbox()}).subscribe()}
 $('send').onclick=async()=>{
  if(!ready()||!activeListing)return;const body=$('message').value.trim();if(!body)return;
  let recipient_id=activeRecipient;
@@ -198,7 +199,7 @@ $('send').onclick=async()=>{
  const row={listing_id:activeListing.id,sender_id:user.id,recipient_id,game_nick:$('nick').value.trim()||user.user_metadata?.username||'Игрок',body};
  $('send').disabled=true;$('send').textContent='Отправляем…';
  try{const {error}=await db.from('partner_messages').insert(row);if(error){$('chatStatus').textContent='Не удалось отправить сообщение. Попробуй ещё раз.';$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden');return}
- $('message').value='';$('chatStatus').textContent='Сообщение отправлено.';$('chatStatus').className='status';$('chatStatus').classList.remove('hidden');await loadMessages();}catch(e){$('chatStatus').textContent='Ошибка отправки: '+(e.message||'попробуй ещё раз');$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden')}finally{$('send').disabled=false;$('send').textContent='Отправить'}
+ $('message').value='';$('chatStatus').textContent='Сообщение отправлено.';$('chatStatus').className='status';$('chatStatus').classList.remove('hidden');await loadMessages();await loadInbox();}catch(e){$('chatStatus').textContent='Ошибка отправки: '+(e.message||'попробуй ещё раз');$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden')}finally{$('send').disabled=false;$('send').textContent='Отправить'}
 };
 $('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
 $('closeChat').onclick=closeChat;
