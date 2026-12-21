@@ -130,8 +130,47 @@ async function openApplicantThread(senderId){
  renderMessageRows(rows);
  $('chatTitle').textContent=activeListing.job+' · переписка с игроком';
 }
-function updateChatComposer(){const ownerView=!!activeListing&&activeListing.owner_id===user?.id&&!activeRecipient;$('chatComposer').classList.toggle('hidden',ownerView);$('chatHint').classList.toggle('hidden',!ownerView);$('chatHint').textContent=ownerView?'Здесь появятся отклики игроков. Выбери игрока в списке выше, чтобы открыть личную переписку.':'';}
+function updateChatComposer(){
+ const ownerView=!!activeListing&&activeListing.owner_id===user?.id&&!activeRecipient;
+ $('chatComposer').classList.toggle('hidden',ownerView);
+ $('chatHint').classList.toggle('hidden',!ownerView);
+ $('chatHint').textContent=ownerView?'Выбери игрока из откликов в диалогах, чтобы ответить ему.':'';
+}
 function closeChat(){activeListing=null;activeRecipient=null;if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}$('chatPanel').classList.add('hidden')}
+async function loadInbox(){
+ if(!db||!user)return;
+ const {data,error}=await db.from('partner_messages').select('*').or('sender_id.eq.'+user.id+',recipient_id.eq.'+user.id).order('created_at',{ascending:false}).limit(300);
+ if(error){$('conversationList').innerHTML='<div class="empty">Не удалось загрузить диалоги. Попробуй обновить список.</div>';return}
+ const grouped=new Map();
+ for(const m of (data||[])){
+  const other=m.sender_id===user.id?m.recipient_id:m.sender_id;
+  if(!other)continue;
+  const key=m.listing_id+'_'+other;
+  if(!grouped.has(key))grouped.set(key,{listing_id:m.listing_id,other_id:other,last:m});
+ }
+ const rows=[...grouped.values()],ids=[...new Set(rows.map(x=>x.listing_id))];
+ let listings=[];
+ if(ids.length){const res=await db.from('partner_listings').select('id,job,server_name,game_nick,owner_id,play_time').in('id',ids);if(!res.error)listings=res.data||[]}
+ const byId=new Map(listings.map(x=>[x.id,x]));
+ inboxRows=rows.map(x=>({...x,listing:byId.get(x.listing_id)})).filter(x=>x.listing);
+ renderInbox();
+}
+function renderInbox(){
+ const term=($('searchChats').value||'').trim().toLowerCase();
+ const rows=inboxRows.filter(x=>!term||[x.listing.game_nick,x.listing.job,x.listing.server_name,x.last.body,x.last.game_nick].some(v=>String(v||'').toLowerCase().includes(term)));
+ const fmt=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'':d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+ $('conversationList').innerHTML=rows.length?rows.map((x,i)=>{
+  const m=x.last,name=m.game_nick||'Напарник',preview=(m.sender_id===user.id?'Вы: ':'')+m.body;
+  return '<div class="conversation" data-conversation="'+i+'"><div class="avatar">'+esc(name.trim().slice(0,1).toUpperCase())+'</div><div class="conversation-main"><div class="conversation-top"><div class="conversation-name">'+esc(name)+'</div><div class="conversation-time">'+esc(fmt(m.created_at))+'</div></div><div class="conversation-preview">'+esc(preview)+'</div><div class="conversation-meta">'+esc(x.listing.job)+' · '+esc(x.listing.server_name)+'</div></div></div>';
+ }).join(''):'<div class="empty">'+(term?'По этому запросу диалогов нет.':'Пока нет переписок. Откликнись на объявление — диалог появится здесь.')+'</div>';
+ document.querySelectorAll('[data-conversation]').forEach(el=>el.onclick=async()=>{
+  const x=rows[Number(el.dataset.conversation)];if(!x)return;
+  activeListing=x.listing;activeRecipient=x.other_id;
+  $('chatPanel').classList.remove('hidden');$('chatTitle').textContent=x.last.game_nick||'Напарник';
+  $('chatSubtitle').textContent=x.listing.job+' · '+x.listing.server_name;
+  updateChatComposer();await loadMessages();subscribeMessages();$('chatPanel').scrollIntoView({behavior:'smooth'});
+ });
+}
 async function loadMessages(){
  if(!activeListing||!user)return;
  let q=db.from('partner_messages').select('*').eq('listing_id',activeListing.id).order('created_at',{ascending:true}).limit(200);
