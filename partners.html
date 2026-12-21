@@ -10,7 +10,13 @@ main{width:min(100%,760px);margin:auto;padding:18px 15px 42px}.top{display:flex;
 <p class="intro">TKS HUB — независимая площадка сообщества TKS. Находи напарников для совместной работы на серверах RMRP, создавай команды и общайся с игроками.</p>
 <div class="panel"><div class="eyebrow">Аккаунт</div><div class="title">Вход в TKS HUB</div>
 <div id="authState" class="status">Проверяем подключение…</div>
-<div id="authControls"><label class="field"><span>Твоя электронная почта</span><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></label><button class="btn primary" id="login">Получить ссылку для входа</button><p class="small">Отправим одноразовую ссылку на почту. Пароль на сайте TKS HUB не нужен.</p></div>
+<div id="authControls">
+<label class="field"><span>Твоя электронная почта</span><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+<label class="field"><span>Пароль</span><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Минимум 6 символов"></label>
+<div class="grid"><button class="btn primary" id="login">Войти</button><button class="btn secondary" id="register">Создать аккаунт</button></div>
+<button class="btn secondary" id="resetPassword" style="margin-top:9px">Забыли пароль?</button>
+<p class="small">Один аккаунт для твоих объявлений и переписок. После входа сайт запомнит тебя на этом устройстве.</p>
+</div>
 <div id="signedIn" class="hidden authline"><span id="userLabel" class="small"></span><button class="btn secondary" id="logout">Выйти</button></div>
 </div>
 <div class="panel"><div class="eyebrow">Поиск команды</div><div class="title">Найти напарников</div>
@@ -41,11 +47,11 @@ async function init(){
  if(!window.supabase){status('Не загрузилась библиотека Supabase. Обнови страницу или попробуй открыть её в Safari.','error');$('list').innerHTML='<div class="empty">Не удалось подключить библиотеку чата.</div>';return}
  if(!SUPABASE_URL||!SUPABASE_KEY||SUPABASE_URL.includes('ВСТАВЬТЕ_')||SUPABASE_KEY.includes('ВСТАВЬТЕ_')){status('Не заполнены настройки Supabase.','error');$('list').innerHTML='<div class="empty">Подключение базы не настроено.</div>';return}
  try{
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
   const {data:{session},error}=await db.auth.getSession();
   if(error)throw error;
   user=session?.user||null;authUI();
-  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user)loadListings();else{$('list').innerHTML='<div class="empty">Войдите, чтобы пользоваться поиском.</div>';closeChat()}});
+  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user)loadListings();else{$('list').innerHTML='<div class="empty">Войди в аккаунт, чтобы пользоваться поиском.</div>';closeChat()}});
   await loadListings();
   listChannel=db.channel('partner-listings-live').on('postgres_changes',{event:'*',schema:'public',table:'partner_listings'},()=>loadListings()).subscribe();
  }catch(e){db=null;status('Ошибка подключения к Supabase: '+(e.message||'неизвестная ошибка'),'error');$('list').innerHTML='<div class="empty">Не удалось подключиться к общей базе.</div>';}
@@ -53,9 +59,12 @@ async function init(){
 function authUI(){
  $('authControls').classList.toggle('hidden',!!user);$('signedIn').classList.toggle('hidden',!user);
  if(user){$('userLabel').textContent='Вы вошли: '+(user.email||'аккаунт');status('Вы вошли. Теперь можно создавать поиски и писать игрокам.');}
- else if(configured)status('Войдите по ссылке из письма, чтобы создавать объявления и писать игрокам.');
+ else if(configured)status('Войди по почте и паролю, чтобы создавать объявления и писать игрокам.');
 }
-$('login').onclick=async()=>{if(!db){status('База ещё не подключилась. Посмотри сообщение в блоке «Аккаунт» и обнови страницу.','error');return}const email=$('email').value.trim();if(!email){status('Введи адрес электронной почты.','error');return}$('login').disabled=true;$('login').textContent='Отправляем…';try{const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error)status(error.message,'error');else status('Письмо отправлено. Открой ссылку в этом письме на этом устройстве.');}catch(e){status(e.message||'Не удалось отправить ссылку.','error')}finally{$('login').disabled=false;$('login').textContent='Получить ссылку для входа'}};
+async function withAuthBusy(button,label,action){if(!db){status('База ещё не подключилась. Обнови страницу и попробуй снова.','error');return}const email=$('email').value.trim(),password=$('password').value;if(!email||!password){status('Введи почту и пароль.','error');return}if(password.length<6){status('Пароль должен содержать минимум 6 символов.','error');return}button.disabled=true;button.textContent=label;try{await action(email,password)}catch(e){status(e.message||'Не удалось выполнить действие.','error')}finally{button.disabled=false;button.textContent=button.id==='login'?'Войти':'Создать аккаунт'}}
+$('login').onclick=()=>withAuthBusy($('login'),'Входим…',async(email,password)=>{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;status('Вход выполнен. Аккаунт сохранён на этом устройстве.')});
+$('register').onclick=()=>withAuthBusy($('register'),'Создаём…',async(email,password)=>{const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.href}});if(error)throw error;if(data.session){status('Аккаунт создан. Ты вошёл в TKS HUB.')}else{status('Аккаунт создан! Подтверди почту по ссылке из письма, затем войди с паролем.')}});
+$('resetPassword').onclick=async()=>{if(!db){status('База ещё не подключилась.','error');return}const email=$('email').value.trim();if(!email){status('Сначала введи свою почту.','error');return}try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href});if(error)throw error;status('Отправили письмо для сброса пароля. Проверь почту.')}catch(e){status(e.message||'Не удалось отправить письмо.','error')}};
 $('logout').onclick=async()=>{await db.auth.signOut();};
 async function loadListings(){
  if(!db)return;
