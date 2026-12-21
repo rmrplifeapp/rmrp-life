@@ -32,7 +32,8 @@ main{width:min(100%,760px);margin:auto;padding:18px 15px 42px}.top{display:flex;
 <script>
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SUPABASE_URL=window.RMRP_SUPABASE_URL, SUPABASE_KEY=window.RMRP_SUPABASE_ANON_KEY;
-let db=null,user=null,activeListing=null,activeRecipient=null,chatChannel=null,listChannel=null;\n
+let db=null,user=null,activeListing=null,activeRecipient=null,chatChannel=null,listChannel=null;
+
 const configured=!!(window.supabase&&window.RMRP_SUPABASE_URL&&window.RMRP_SUPABASE_ANON_KEY);
 function status(msg,type=''){ $('authState').textContent=msg;$('authState').className='status '+type; }
 function ready(){return !!db&&!!user}
