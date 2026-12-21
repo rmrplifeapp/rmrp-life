@@ -67,7 +67,7 @@ async function init(){
   if(error)throw error;
   user=session?.user||null;authUI();
   db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user){loadListings();loadInbox();startInboxRealtime()}else{if(inboxChannel){db.removeChannel(inboxChannel);inboxChannel=null}$('list').innerHTML='<div class="empty">Войди в аккаунт, чтобы пользоваться поиском.</div>';closeChat();inboxRows=[];$('conversationList').innerHTML='<div class="empty">Войди, чтобы увидеть свои диалоги.</div>'}});
-  if(user)await loadInbox();
+  if(user){await loadInbox();startInboxRealtime()}
   await loadListings();
   listChannel=db.channel('partner-listings-live').on('postgres_changes',{event:'*',schema:'public',table:'partner_listings'},()=>loadListings()).subscribe();
  }catch(e){db=null;status('Ошибка подключения к Supabase: '+(e.message||'неизвестная ошибка'),'error');$('list').innerHTML='<div class="empty">Не удалось подключиться к общей базе.</div>';}
@@ -138,7 +138,8 @@ function updateChatComposer(){
  $('chatHint').textContent=ownerView?'Выбери игрока из откликов в диалогах, чтобы ответить ему.':'';
 }
 function closeChat(){activeListing=null;activeRecipient=null;if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}$('chatPanel').classList.add('hidden')}
-function startInboxRealtime(){if(inboxChannel)db.removeChannel(inboxChannel);if(!user)return;inboxChannel=db.channel('tks-inbox-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'partner_messages'},payload=>{const m=payload.new||{};if(m.sender_id===user.id||m.recipient_id===user.id){loadInbox();if(activeListing&&m.listing_id===activeListing.id)loadMessages()}}).subscribe()}\nasync function loadInbox(){
+function startInboxRealtime(){if(inboxChannel)db.removeChannel(inboxChannel);if(!user)return;inboxChannel=db.channel('tks-inbox-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'partner_messages'},payload=>{const m=payload.new||{};if(m.sender_id===user.id||m.recipient_id===user.id){loadInbox();if(activeListing&&m.listing_id===activeListing.id)loadMessages()}}).subscribe()}
+async function loadInbox(){
  if(!db||!user)return;
  const {data,error}=await db.from('partner_messages').select('*').or('sender_id.eq.'+user.id+',recipient_id.eq.'+user.id).order('created_at',{ascending:false}).limit(300);
  if(error){$('conversationList').innerHTML='<div class="empty">Не удалось загрузить диалоги. Попробуй обновить список.</div>';return}
