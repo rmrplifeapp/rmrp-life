@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b100c">
+<meta name="theme-color" content="#08090b">
 <meta name="description" content="RMRP LIFE — каталог машин, калькулятор накоплений, заработок на работах и бонусы сообщества.">
 <title>RMRP LIFE — Играй с целью</title>
 <style>
 :root {
-  --bg:#0b100c;
-  --panel:#141b15;
-  --panel2:#19231a;
-  --line:#2c3b2d;
-  --green:#a6ff4d;
-  --text:#f1f6ef;
-  --muted:#a0aea0;
+  --bg:#08090b;
+  --panel:#111317;
+  --panel2:#171b1c;
+  --line:#293432;
+  --green:#16e6a5;
+  --text:#f5f7f6;
+  --muted:#9aa6a2;
   --danger:#ffc36b;
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
   margin:0;
-  background:radial-gradient(ellipse at 50% -10%,#20331d 0,#0b100c 55%);
+  background:radial-gradient(ellipse at 50% -10%,#0d3028 0,#08090b 55%);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   min-height:100vh;
@@ -34,7 +34,7 @@ main { width:min(100%,760px); margin:auto; padding:18px 15px 42px; }
 .logo span,h1 span,.green { color:var(--green); }
 .beta {
   font-size:10px; letter-spacing:1px; font-weight:900;
-  color:var(--green); border:1px solid #45643a;
+  color:var(--green); border:1px solid #17634f;
   padding:7px 10px; border-radius:99px;
 }
 .eyebrow { font-size:10px; color:var(--green); font-weight:900; letter-spacing:1.7px; text-transform:uppercase; }
@@ -42,18 +42,18 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
 .intro { font-size:14px; line-height:1.65; color:var(--muted); max-width:590px; }
 .nav { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:24px 0 17px; }
 .nav button,.nav a {
-  min-width:0; background:#172019; border:1px solid var(--line);
-  border-radius:13px; color:#bdc9bb; padding:13px 4px;
+  min-width:0; background:#121a19; border:1px solid var(--line);
+  border-radius:13px; color:#c0cbc7; padding:13px 4px;
   font-size:12px; font-weight:850; transition:.15s;
 }
-.nav button.active,.nav a.active { background:var(--green); border-color:var(--green); color:#10170c; }
+.nav button.active,.nav a.active { background:var(--green); border-color:var(--green); color:#0d1513; }
 .nav a { display:block; text-align:center; text-decoration:none; }
-.promo-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid #29362a; }
+.promo-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid #273532; }
 .promo-row:last-child { border-bottom:0; }
 .promo-code { font-size:14px; font-weight:950; letter-spacing:.3px; color:var(--green); overflow-wrap:anywhere; }
-.promo-reward { font-size:12px; color:#c3cec0; line-height:1.45; margin-top:3px; }
+.promo-reward { font-size:12px; color:#c5cfcb; line-height:1.45; margin-top:3px; }
 .promo-copy { flex:0 0 auto; width:auto; padding:9px 12px; font-size:11px; }
-.promo-feature { background:linear-gradient(145deg,#20351d,#101810); border:1px solid #648d3d; border-radius:16px; padding:14px; margin:12px 0 16px; }
+.promo-feature { background:linear-gradient(145deg,#0e3028,#101817); border:1px solid #168a68; border-radius:16px; padding:14px; margin:12px 0 16px; }
 .promo-feature .promo-code { font-size:20px; }
 .panel {
   background:linear-gradient(145deg,rgba(26,37,27,.98),rgba(16,22,17,.98));
@@ -61,24 +61,24 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
   padding:18px; margin:12px 0; box-shadow:0 12px 36px #0002;
 }
 .title { font-size:21px; font-weight:900; margin:8px 0; }
-.desc { font-size:13px; color:#bac6b8; line-height:1.55; }
+.desc { font-size:13px; color:#bac6c2; line-height:1.55; }
 .muted { color:var(--muted); }
 .field { display:block; margin:14px 0; }
-.field span { display:block; color:#c8d3c6; font-size:12px; font-weight:700; margin-bottom:7px; }
+.field span { display:block; color:#cbd4d1; font-size:12px; font-weight:700; margin-bottom:7px; }
 .field input,.field select {
-  width:100%; background:#0a100b; border:1px solid #354536;
+  width:100%; background:#080e0d; border:1px solid #30413d;
   color:var(--text); padding:14px; border-radius:12px; font-size:15px; outline:none;
 }
-.field input:focus,.field select:focus { border-color:var(--green); box-shadow:0 0 0 2px #a6ff4d1a; }
+.field input:focus,.field select:focus { border-color:var(--green); box-shadow:0 0 0 2px #16e6a51a; }
 .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .btn { border:0; border-radius:12px; padding:14px 15px; font-size:14px; font-weight:900; width:100%; }
-.primary { background:var(--green); color:#11170d; }
-.secondary { background:#222e23; color:var(--text); border:1px solid #3a493b; }
-.result { background:#0b120c; border:1px solid #334333; border-radius:15px; padding:14px; margin-top:13px; overflow-wrap:anywhere; }
+.primary { background:var(--green); color:#101716; }
+.secondary { background:#202c2a; color:var(--text); border:1px solid #354541; }
+.result { background:#090f0e; border:1px solid #30423e; border-radius:15px; padding:14px; margin-top:13px; overflow-wrap:anywhere; }
 .result strong { display:block; font-size:clamp(23px,5vw,30px); color:var(--green); margin:5px 0; }
 .result small { color:var(--muted); font-size:12px; }
 .hidden { display:none!important; }
-.job-row,.car-row,.activity { padding:13px 0; border-bottom:1px solid #29362a; }
+.job-row,.car-row,.activity { padding:13px 0; border-bottom:1px solid #273532; }
 .job-row:last-child,.car-row:last-child,.activity:last-child { border-bottom:0; }
 .job-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .job-name,.car-name { font-size:14px; font-weight:850; }
@@ -86,10 +86,10 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
 .mini { font-size:11px; color:var(--muted); margin-top:4px; line-height:1.4; }
 .car-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .car-price { font-weight:900; color:var(--green); text-align:right; font-size:13px; white-space:nowrap; }
-.tag { display:inline-block; font-size:10px; color:#d4e2d0; background:#202c21; border:1px solid #354535; padding:5px 7px; border-radius:99px; margin-top:5px; }
-.note,.footer { font-size:11px; line-height:1.6; color:#849183; }
+.tag { display:inline-block; font-size:10px; color:#d4e2de; background:#1d2927; border:1px solid #30413d; padding:5px 7px; border-radius:99px; margin-top:5px; }
+.note,.footer { font-size:11px; line-height:1.6; color:#879590; }
 .warning { background:#262113; border:1px solid #5b4a26; color:#efdbab; border-radius:12px; padding:12px; font-size:12px; line-height:1.5; margin-top:12px; }
-.check { display:flex; gap:10px; align-items:flex-start; padding:12px 0; border-bottom:1px solid #29362a; font-size:13px; line-height:1.5; }
+.check { display:flex; gap:10px; align-items:flex-start; padding:12px 0; border-bottom:1px solid #273532; font-size:13px; line-height:1.5; }
 .check input { accent-color:var(--green); width:18px; height:18px; flex-shrink:0; margin:1px 0; }
 .activity b { display:block; font-size:14px; margin-bottom:5px; }
 .activity p { font-size:12px; color:var(--muted); margin:0; line-height:1.55; }
