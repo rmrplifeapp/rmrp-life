@@ -77,18 +77,34 @@ $('publish').onclick=async()=>{
 };
 async function openChat(listing){
  if(!ready()){status('Войди в аккаунт, чтобы написать игроку.','warn');return}
- if(listing.owner_id===user.id){status('Это твоё объявление. Другие игроки могут написать тебе через него.');}
  activeListing=listing;activeRecipient=listing.owner_id===user.id?null:listing.owner_id;
- if(listing.owner_id===user.id){status('Чтобы открыть входящие сообщения, нажми на объявление после первого отклика.','warn');}
  $('chatPanel').classList.remove('hidden');$('chatTitle').textContent=listing.job+' · '+listing.server_name+' · '+listing.game_nick;
  await loadMessages();subscribeMessages();$('chatPanel').scrollIntoView({behavior:'smooth'});
+}
+async function openApplicantThread(senderId){
+ activeRecipient=senderId;
+ const {data,error}=await db.from('partner_messages').select('*').eq('listing_id',activeListing.id).order('created_at',{ascending:true}).limit(200);
+ if(error){status(error.message,'error');return}
+ const rows=(data||[]).filter(m=>(m.sender_id===senderId&&m.recipient_id===user.id)||(m.sender_id===user.id&&m.recipient_id===senderId));
+ renderMessageRows(rows);
+ $('chatTitle').textContent=activeListing.job+' · переписка с игроком';
 }
 function closeChat(){activeListing=null;activeRecipient=null;if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}$('chatPanel').classList.add('hidden')}
 async function loadMessages(){
  if(!activeListing||!user)return;
  let q=db.from('partner_messages').select('*').eq('listing_id',activeListing.id).order('created_at',{ascending:true}).limit(200);
  const {data,error}=await q;if(error){$('messages').innerHTML='<div class="empty">'+esc(error.message)+'</div>';return}
- const rows=(data||[]).filter(m=>m.sender_id===user.id||m.recipient_id===user.id);
+ const all=data||[];
+ if(activeListing.owner_id===user.id&&!activeRecipient){
+   const applicants=[...new Map(all.filter(m=>m.recipient_id===user.id).map(m=>[m.sender_id,m])).values()];
+   $('messages').innerHTML=applicants.length?applicants.map(m=>'<div class="card"><b>'+esc(m.game_nick)+'</b><div class="meta">'+esc(m.body)+'</div><button class="btn secondary" data-applicant="'+m.sender_id+'">Открыть переписку</button></div>').join(''):'<div class="empty">Пока никто не написал. Когда игрок откликнется, переписка появится здесь.</div>';
+   document.querySelectorAll('[data-applicant]').forEach(b=>b.onclick=()=>openApplicantThread(b.dataset.applicant));
+   return;
+ }
+ const rows=activeRecipient?all.filter(m=>(m.sender_id===user.id&&m.recipient_id===activeRecipient)||(m.sender_id===activeRecipient&&m.recipient_id===user.id)):all.filter(m=>m.sender_id===user.id||m.recipient_id===user.id);
+ renderMessageRows(rows);
+}
+function renderMessageRows(rows){
  $('messages').innerHTML=rows.length?rows.map(m=>'<div class="msg '+(m.sender_id===user.id?'mine':'')+'"><b>'+esc(m.game_nick)+'</b><br>'+esc(m.body)+'</div>').join(''):'<div class="empty">Начни переписку первым. Сообщения увидят только её участники.</div>';
  $('messages').scrollTop=$('messages').scrollHeight;
 }
