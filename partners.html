@@ -38,19 +38,24 @@ const configured=window.supabase&&URL&&KEY&&!URL.includes('ВСТАВЬТЕ_')&&
 function status(msg,type=''){ $('authState').textContent=msg;$('authState').className='status '+type; }
 function ready(){return !!db&&!!user}
 async function init(){
- if(!configured){status('База ещё не настроена. Добавьте URL проекта и публичный ключ в supabase-config.js, затем выполните supabase/schema.sql.','warn');$('list').innerHTML='<div class="empty">Общая база пока не подключена.</div>';return}
- db=window.supabase.createClient(URL,KEY);
- const {data:{session}}=await db.auth.getSession();user=session?.user||null;authUI();
- db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user)loadListings();else{$('list').innerHTML='<div class="empty">Войдите, чтобы пользоваться поиском.</div>';closeChat()}});
- await loadListings();
- listChannel=db.channel('partner-listings-live').on('postgres_changes',{event:'*',schema:'public',table:'partner_listings'},()=>loadListings()).subscribe();
+ if(!window.supabase){status('Не загрузилась библиотека Supabase. Обнови страницу или попробуй открыть её в Safari.','error');$('list').innerHTML='<div class="empty">Не удалось подключить библиотеку чата.</div>';return}
+ if(!URL||!KEY||URL.includes('ВСТАВЬТЕ_')||KEY.includes('ВСТАВЬТЕ_')){status('Не заполнены настройки Supabase.','error');$('list').innerHTML='<div class="empty">Подключение базы не настроено.</div>';return}
+ try{
+  db=window.supabase.createClient(URL,KEY);
+  const {data:{session},error}=await db.auth.getSession();
+  if(error)throw error;
+  user=session?.user||null;authUI();
+  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user)loadListings();else{$('list').innerHTML='<div class="empty">Войдите, чтобы пользоваться поиском.</div>';closeChat()}});
+  await loadListings();
+  listChannel=db.channel('partner-listings-live').on('postgres_changes',{event:'*',schema:'public',table:'partner_listings'},()=>loadListings()).subscribe();
+ }catch(e){db=null;status('Ошибка подключения к Supabase: '+(e.message||'неизвестная ошибка'),'error');$('list').innerHTML='<div class="empty">Не удалось подключиться к общей базе.</div>';}
 }
 function authUI(){
  $('authControls').classList.toggle('hidden',!!user);$('signedIn').classList.toggle('hidden',!user);
  if(user){$('userLabel').textContent='Вы вошли: '+(user.email||'аккаунт');status('Вы вошли. Теперь можно создавать поиски и писать игрокам.');}
  else if(configured)status('Войдите по ссылке из письма, чтобы создавать объявления и писать игрокам.');
 }
-$('login').onclick=async()=>{if(!db)return;const email=$('email').value.trim();if(!email){status('Введи адрес электронной почты.','error');return}const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error)status(error.message,'error');else status('Письмо отправлено. Открой ссылку в этом письме на этом устройстве.');};
+$('login').onclick=async()=>{if(!db){status('База ещё не подключилась. Посмотри сообщение в блоке «Аккаунт» и обнови страницу.','error');return}const email=$('email').value.trim();if(!email){status('Введи адрес электронной почты.','error');return}$('login').disabled=true;$('login').textContent='Отправляем…';try{const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error)status(error.message,'error');else status('Письмо отправлено. Открой ссылку в этом письме на этом устройстве.');}catch(e){status(e.message||'Не удалось отправить ссылку.','error')}finally{$('login').disabled=false;$('login').textContent='Получить ссылку для входа'}};
 $('logout').onclick=async()=>{await db.auth.signOut();};
 async function loadListings(){
  if(!db)return;
