@@ -73,8 +73,8 @@ async function init(){
 }
 function authUI(){
  $('authControls').classList.toggle('hidden',!!user);$('signedIn').classList.toggle('hidden',!user);
- if(user){$('userLabel').textContent='Вы вошли: '+(user.user_metadata?.username||'аккаунт');status('Ты вошёл. Аккаунт сохранён на этом устройстве.');}
- else if(configured)status('Войди по логину и паролю, чтобы создавать объявления и писать игрокам.');
+ if(user){$('inboxPanel').classList.remove('hidden');$('userLabel').textContent='Вы вошли: '+(user.user_metadata?.username||'аккаунт');status('Ты вошёл. Аккаунт сохранён на этом устройстве.');}
+ else {$('inboxPanel').classList.add('hidden');if(configured)status('Войди по логину и паролю, чтобы создавать объявления и писать игрокам.');}
 }
 async function withAuthBusy(button,label,action){
  if(!db){status('База ещё не подключилась. Обнови страницу и попробуй снова.','error');return}
@@ -202,6 +202,9 @@ $('send').onclick=async()=>{
 };
 $('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
 $('closeChat').onclick=closeChat;
+$('backInbox').onclick=()=>{$('chatPanel').classList.add('hidden');if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}activeListing=null;activeRecipient=null;$('inboxPanel').scrollIntoView({behavior:'smooth'});};
+$('refreshInbox').onclick=loadInbox;
+$('searchChats').addEventListener('input',renderInbox);
 $('searchListings').addEventListener('input',()=>renderListings(cachedListings));
 $('nick').value=localStorage.getItem('tks_partner_nick')||'';
 $('nick').addEventListener('input',()=>localStorage.setItem('tks_partner_nick',$('nick').value.trim()));
