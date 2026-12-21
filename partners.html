@@ -14,11 +14,11 @@ main{width:min(100%,760px);margin:auto;padding:18px 15px 42px}.top{display:flex;
 <div id="signedIn" class="hidden authline"><span id="userLabel" class="small"></span><button class="btn secondary" id="logout">Выйти</button></div>
 </div>
 <div class="panel"><div class="eyebrow">Поиск команды</div><div class="title">Найти напарников</div>
-<div class="filters"><div class="field"><span>Сервер</span><div class="server-buttons" id="filterServers"><button type="button" class="server-chip active" data-filter-server="">Все</button><button type="button" class="server-chip" data-filter-server="Арбат">Арбат</button><button type="button" class="server-chip" data-filter-server="Рублёвка">Рублёвка</button><button type="button" class="server-chip" data-filter-server="Патрики">Патрики</button><button type="button" class="server-chip" data-filter-server="Тверской">Тверской</button><button type="button" class="server-chip" data-filter-server="Кутузовский">Кутузовский</button><button type="button" class="server-chip" data-filter-server="Лубянка">Лубянка</button><button type="button" class="server-chip" data-filter-server="Таганский">Таганский</button></div></div><label class="field"><span>Работа</span><select id="filterJob"><option value="">Все совместные работы</option><option>Мусоровоз</option><option>Курьер</option><option>Инкассатор</option></select></label></div>
+<div class="filters"><label class="field"><span>Сервер</span><select id="filterServer"><option value="">Все серверы</option><option>Арбат</option><option>Рублёвка</option><option>Патрики</option><option>Тверской</option><option>Кутузовский</option><option>Лубянка</option><option>Таганский</option></select></label><label class="field"><span>Работа</span><select id="filterJob"><option value="">Все совместные работы</option><option>Мусоровоз</option><option>Курьер</option><option>Инкассатор</option></select></label></div>
 <div id="list"><div class="empty">Сначала подключаем общую базу…</div></div></div>
 <div class="panel"><div class="eyebrow">Создать поиск</div><div class="title">Набрать команду</div>
 <label class="field"><span>Твой игровой ник</span><input id="nick" maxlength="32" placeholder="Например: Player_Name"></label>
-<div class="field"><span>Сервер RMRP</span><div class="server-buttons" id="createServers"><button type="button" class="server-chip active" data-create-server="Арбат">Арбат</button><button type="button" class="server-chip" data-create-server="Рублёвка">Рублёвка</button><button type="button" class="server-chip" data-create-server="Патрики">Патрики</button><button type="button" class="server-chip" data-create-server="Тверской">Тверской</button><button type="button" class="server-chip" data-create-server="Кутузовский">Кутузовский</button><button type="button" class="server-chip" data-create-server="Лубянка">Лубянка</button><button type="button" class="server-chip" data-create-server="Таганский">Таганский</button></div><input id="server" type="hidden" value="Арбат"></div><label class="field"><span>Работа</span><select id="job"><option>Мусоровоз</option><option>Курьер</option><option>Инкассатор</option></select></label>
+<label class="field"><span>Сервер RMRP</span><select id="server"><option>Арбат</option><option>Рублёвка</option><option>Патрики</option><option>Тверской</option><option>Кутузовский</option><option>Лубянка</option><option>Таганский</option></select></label><label class="field"><span>Работа</span><select id="job"><option>Мусоровоз</option><option>Курьер</option><option>Инкассатор</option></select></label>
 <div class="grid"><label class="field"><span>Всего игроков в команде</span><select id="size"><option value="2">2 человека</option><option value="3">3 человека</option><option value="4">4 человека</option></select></label>
 <label class="field"><span>Сколько мест свободно</span><select id="slots"><option value="1">1 место</option><option value="2">2 места</option><option value="3">3 места</option></select></label></div>
 <label class="field"><span>Когда играешь</span><input id="when" maxlength="60" placeholder="Например: сейчас, вечером, после 20:00"></label>
@@ -32,7 +32,7 @@ main{width:min(100%,760px);margin:auto;padding:18px 15px 42px}.top{display:flex;
 <script>
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SUPABASE_URL=window.RMRP_SUPABASE_URL, SUPABASE_KEY=window.RMRP_SUPABASE_ANON_KEY;
-let db=null,user=null,activeListing=null,activeRecipient=null,chatChannel=null,listChannel=null;\nlet selectedFilterServer='',selectedCreateServer='Арбат';
+let db=null,user=null,activeListing=null,activeRecipient=null,chatChannel=null,listChannel=null;\n
 const configured=!!(window.supabase&&window.RMRP_SUPABASE_URL&&window.RMRP_SUPABASE_ANON_KEY);
 function status(msg,type=''){ $('authState').textContent=msg;$('authState').className='status '+type; }
 function ready(){return !!db&&!!user}
@@ -58,7 +58,7 @@ $('login').onclick=async()=>{if(!db){status('База ещё не подключ
 $('logout').onclick=async()=>{await db.auth.signOut();};
 async function loadListings(){
  if(!db)return;
- const server=selectedFilterServer,job=$('filterJob').value;
+ const server=$('filterServer').value,job=$('filterJob').value;
  let q=db.from('partner_listings').select('*').eq('status','open').order('created_at',{ascending:false}).limit(100);
  if(server)q=q.ilike('server_name','%'+server+'%');if(job)q=q.eq('job',job);
  const {data,error}=await q;if(error){$('list').innerHTML='<div class="empty">Не удалось загрузить объявления: '+esc(error.message)+'</div>';return}
@@ -72,12 +72,12 @@ function renderListings(rows){
 async function closeListing(id){const {error}=await db.from('partner_listings').update({status:'closed'}).eq('id',id);if(error)alert(error.message);else loadListings()}
 $('publish').onclick=async()=>{
  if(!ready()){status('Сначала войди в аккаунт.','warn');return}
- const game_nick=$('nick').value.trim(),server_name=selectedCreateServer,team_size=Number($('size').value),slots_open=Number($('slots').value);
+ const game_nick=$('nick').value.trim(),server_name=$('server').value,team_size=Number($('size').value),slots_open=Number($('slots').value);
  if(game_nick.length<2||!server_name){alert('Укажи игровой ник и сервер.');return}
  if(slots_open>=team_size){alert('Свободных мест должно быть меньше общего размера команды.');return}
  const row={owner_id:user.id,game_nick,server_name,job:$('job').value,team_size,slots_open,play_time:$('when').value.trim(),description:$('about').value.trim()};
  const {error}=await db.from('partner_listings').insert(row);if(error){status('Не удалось опубликовать: '+error.message,'error');return}
- $('about').value='';selectedFilterServer=server_name;document.querySelectorAll('[data-filter-server]').forEach(b=>b.classList.toggle('active',b.dataset.filterServer===selectedFilterServer));$('filterJob').value=row.job;await loadListings();$('list').scrollIntoView({behavior:'smooth'});
+ $('about').value='';$('filterServer').value=server_name;$('filterJob').value=row.job;await loadListings();$('list').scrollIntoView({behavior:'smooth'});
 };
 async function openChat(listing){
  if(!ready()){status('Войди в аккаунт, чтобы написать игроку.','warn');return}
@@ -122,6 +122,7 @@ $('send').onclick=async()=>{
  $('message').value='';await loadMessages();
 };
 $('message').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
-document.querySelectorAll('[data-filter-server]').forEach(b=>b.addEventListener('click',()=>{selectedFilterServer=b.dataset.filterServer;document.querySelectorAll('[data-filter-server]').forEach(x=>x.classList.toggle('active',x===b));loadListings()}));\ndocument.querySelectorAll('[data-create-server]').forEach(b=>b.addEventListener('click',()=>{selectedCreateServer=b.dataset.createServer;$('server').value=selectedCreateServer;document.querySelectorAll('[data-create-server]').forEach(x=>x.classList.toggle('active',x===b))}));\n$('filterJob').addEventListener('change',()=>loadListings());
+$('filterServer').addEventListener('change',()=>loadListings());
+$('filterJob').addEventListener('change',()=>loadListings());
 init();
 </script></body></html>
