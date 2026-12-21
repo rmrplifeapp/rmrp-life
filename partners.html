@@ -11,11 +11,10 @@ main{width:min(100%,760px);margin:auto;padding:18px 15px 42px}.top{display:flex;
 <div class="panel"><div class="eyebrow">Аккаунт</div><div class="title">Вход в TKS HUB</div>
 <div id="authState" class="status">Проверяем подключение…</div>
 <div id="authControls">
-<label class="field"><span>Твоя электронная почта</span><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+<label class="field"><span>Логин</span><input id="username" type="text" autocomplete="username" maxlength="20" placeholder="Например: Player_123"></label>
 <label class="field"><span>Пароль</span><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Минимум 6 символов"></label>
 <div class="grid"><button class="btn primary" id="login">Войти</button><button class="btn secondary" id="register">Создать аккаунт</button></div>
-<button class="btn secondary" id="resetPassword" style="margin-top:9px">Забыли пароль?</button>
-<p class="small">Один аккаунт для твоих объявлений и переписок. После входа сайт запомнит тебя на этом устройстве.</p>
+<p class="small">Регистрация только по логину и паролю. Почта не нужна. Запомни логин и пароль: восстановить забытый пароль без почты не получится.</p>
 </div>
 <div id="signedIn" class="hidden authline"><span id="userLabel" class="small"></span><button class="btn secondary" id="logout">Выйти</button></div>
 </div>
@@ -44,16 +43,17 @@ const configured=!!(window.supabase&&window.RMRP_SUPABASE_URL&&window.RMRP_SUPAB
 function status(msg,type=''){ $('authState').textContent=msg;$('authState').className='status '+type; }
 function authErrorRu(error){
  const raw=String(error?.message||error||'').toLowerCase();
- const code=String(error?.code||'').toLowerCase();
- if(raw.includes('invalid login credentials')||raw.includes('invalid_credentials'))return 'Неверная почта или пароль. Проверь данные или сначала создай аккаунт.';
- if(raw.includes('email not confirmed'))return 'Почта ещё не подтверждена. Открой письмо от TKS HUB и перейди по ссылке.';
- if(raw.includes('user already registered')||raw.includes('already been registered'))return 'Аккаунт с такой почтой уже существует. Нажми «Войти».';
- if(raw.includes('password should be at least')||raw.includes('weak_password'))return 'Слишком простой пароль. Используй не менее 6 символов.';
- if(raw.includes('unable to validate email')||raw.includes('invalid email'))return 'Проверь правильность адреса электронной почты.';
- if(raw.includes('email rate limit')||raw.includes('too many requests')||code.includes('rate'))return 'Слишком много попыток. Подожди немного и попробуй снова.';
+ if(raw.includes('invalid login credentials')||raw.includes('invalid_credentials'))return 'Неверный логин или пароль. Проверь данные или создай аккаунт.';
+ if(raw.includes('user already registered')||raw.includes('already been registered'))return 'Такой логин уже занят. Придумай другой.';
+ if(raw.includes('password should be at least')||raw.includes('weak_password'))return 'Пароль слишком короткий. Нужно минимум 6 символов.';
+ if(raw.includes('email not confirmed'))return 'В Supabase ещё включено подтверждение аккаунта. Администратору нужно отключить Confirm email в настройках Email-провайдера.';
  if(raw.includes('network')||raw.includes('fetch'))return 'Не удалось связаться с сервером. Проверь интернет и попробуй ещё раз.';
- if(raw.includes('user not found'))return 'Аккаунт с такой почтой не найден. Сначала создай аккаунт.';
- return 'Не удалось выполнить действие. Проверь почту и пароль и попробуй ещё раз.';
+ return 'Не удалось выполнить действие. Проверь логин и пароль и попробуй ещё раз.';
+}
+function usernameEmail(value){
+ const name=value.trim().toLowerCase();
+ if(!/^[a-z0-9_]{3,20}$/.test(name))throw new Error('Логин должен содержать 3–20 символов: латинские буквы, цифры или подчёркивание.');
+ return name+'@login.tks-hub.invalid';
 }
 function ready(){return !!db&&!!user}
 async function init(){
@@ -71,13 +71,20 @@ async function init(){
 }
 function authUI(){
  $('authControls').classList.toggle('hidden',!!user);$('signedIn').classList.toggle('hidden',!user);
- if(user){$('userLabel').textContent='Вы вошли: '+(user.email||'аккаунт');status('Вы вошли. Теперь можно создавать поиски и писать игрокам.');}
- else if(configured)status('Войди по почте и паролю, чтобы создавать объявления и писать игрокам.');
+ if(user){$('userLabel').textContent='Вы вошли: '+(user.user_metadata?.username||'аккаунт');status('Ты вошёл. Аккаунт сохранён на этом устройстве.');}
+ else if(configured)status('Войди по логину и паролю, чтобы создавать объявления и писать игрокам.');
 }
-async function withAuthBusy(button,label,action){if(!db){status('База ещё не подключилась. Обнови страницу и попробуй снова.','error');return}const email=$('email').value.trim(),password=$('password').value;if(!email||!password){status('Введи почту и пароль.','error');return}if(password.length<6){status('Пароль должен содержать минимум 6 символов.','error');return}button.disabled=true;button.textContent=label;try{await action(email,password)}catch(e){status(authErrorRu(e),'error')}finally{button.disabled=false;button.textContent=button.id==='login'?'Войти':'Создать аккаунт'}}
+async function withAuthBusy(button,label,action){
+ if(!db){status('База ещё не подключилась. Обнови страницу и попробуй снова.','error');return}
+ let email;try{email=usernameEmail($('username').value)}catch(e){status(e.message,'error');return}
+ const password=$('password').value;if(!password){status('Введи пароль.','error');return}
+ if(password.length<6){status('Пароль должен содержать минимум 6 символов.','error');return}
+ button.disabled=true;button.textContent=label;
+ try{await action(email,password)}catch(e){status(authErrorRu(e),'error')}
+ finally{button.disabled=false;button.textContent=button.id==='login'?'Войти':'Создать аккаунт'}
+}
 $('login').onclick=()=>withAuthBusy($('login'),'Входим…',async(email,password)=>{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;status('Вход выполнен. Аккаунт сохранён на этом устройстве.')});
-$('register').onclick=()=>withAuthBusy($('register'),'Создаём…',async(email,password)=>{const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.href}});if(error)throw error;if(data.session){status('Аккаунт создан. Ты вошёл в TKS HUB.')}else{status('Аккаунт создан! Подтверди почту по ссылке из письма, затем войди с паролем.')}});
-$('resetPassword').onclick=async()=>{if(!db){status('База ещё не подключилась.','error');return}const email=$('email').value.trim();if(!email){status('Сначала введи свою почту.','error');return}try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href});if(error)throw error;status('Отправили письмо для сброса пароля. Проверь почту.')}catch(e){status(authErrorRu(e),'error')}};
+$('register').onclick=()=>withAuthBusy($('register'),'Создаём…',async(email,password)=>{const username=$('username').value.trim().toLowerCase();const {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;if(data.session){status('Аккаунт создан! Ты вошёл в TKS HUB.')}else{status('Аккаунт создан, но подтверждение всё ещё включено. Отключи Confirm email в Supabase → Authentication → Sign In / Providers → Email.')}} );
 $('logout').onclick=async()=>{await db.auth.signOut();};
 async function loadListings(){
  if(!db)return;
