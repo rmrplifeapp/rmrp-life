@@ -92,7 +92,7 @@ async function loadListings(){
  const server=$('filterServer').value,job=$('filterJob').value;
  let q=db.from('partner_listings').select('*').eq('status','open').order('created_at',{ascending:false}).limit(100);
  if(server)q=q.ilike('server_name','%'+server+'%');if(job)q=q.eq('job',job);
- const {data,error}=await q;if(error){$('list').innerHTML='<div class="empty">Не удалось загрузить объявления: '+esc(error.message)+'</div>';return}
+ const {data,error}=await q;if(error){$('list').innerHTML='<div class="empty">Не удалось загрузить объявления. Обнови страницу и попробуй ещё раз.</div>';return}
  renderListings(data||[]);
 }
 let cachedListings=[];
@@ -111,7 +111,7 @@ $('publish').onclick=async()=>{
  if(game_nick.length<2||!server_name){alert('Укажи игровой ник и сервер.');return}
  
  const row={owner_id:user.id,game_nick,server_name,job:$('job').value,team_size,slots_open,play_time:$('when').value.trim(),description:$('about').value.trim()};
- const {error}=await db.from('partner_listings').insert(row);if(error){status('Не удалось опубликовать: '+error.message,'error');return}
+ const {error}=await db.from('partner_listings').insert(row);if(error){status('Не удалось опубликовать объявление. Проверь подключение и попробуй ещё раз.','error');return}
  $('about').value='';$('filterServer').value=server_name;$('filterJob').value=row.job;await loadListings();$('list').scrollIntoView({behavior:'smooth'});
 };
 async function openChat(listing){
@@ -156,7 +156,7 @@ $('send').onclick=async()=>{
  if(!recipient_id){$('chatStatus').textContent='Сначала выбери игрока из откликов.';$('chatStatus').className='status warn';$('chatStatus').classList.remove('hidden');return}
  const row={listing_id:activeListing.id,sender_id:user.id,recipient_id,game_nick:$('nick').value.trim()||user.user_metadata?.username||'Игрок',body};
  $('send').disabled=true;$('send').textContent='Отправляем…';
- try{const {error}=await db.from('partner_messages').insert(row);if(error){$('chatStatus').textContent='Не удалось отправить: '+error.message;$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden');return}
+ try{const {error}=await db.from('partner_messages').insert(row);if(error){$('chatStatus').textContent='Не удалось отправить сообщение. Попробуй ещё раз.';$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden');return}
  $('message').value='';$('chatStatus').textContent='Сообщение отправлено.';$('chatStatus').className='status';$('chatStatus').classList.remove('hidden');await loadMessages();}catch(e){$('chatStatus').textContent='Ошибка отправки: '+(e.message||'попробуй ещё раз');$('chatStatus').className='status error';$('chatStatus').classList.remove('hidden')}finally{$('send').disabled=false;$('send').textContent='Отправить'}
 };
 $('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
