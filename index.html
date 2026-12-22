@@ -251,6 +251,12 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
 .promo-dismissed{display:none!important}
 @media(max-width:480px){.brand-lockup{height:clamp(320px,91vw,410px)!important}.mascot-girl{left:-22px!important;top:55px!important;width:65vw!important;height:calc(100% - 55px)!important}.alien-bubble{left:43%!important;right:0!important;top:78px!important;padding:11px 9px!important;border-radius:20px 20px 20px 7px!important;gap:5px!important}.alien-bubble-title:before{font-size:16px!important;margin-bottom:5px!important}.alien-bubble-title{font-size:11px!important}.alien-bubble-sub{font-size:10px!important}.alien-copy{font-size:10px!important;padding:10px 5px!important}.beta{font-size:8px!important;padding:6px 8px!important}}
 
+
+/* Static mode: disable every decorative motion on the hero */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.mascot-girl,.alien-bubble,.girl-spark,.alien-c,.alien-eye,.alien-mouth{animation:none!important;transition:none!important;transform:none!important}
+.girl-spark{display:none!important}
+
 </style>
 </head>
 <body>
