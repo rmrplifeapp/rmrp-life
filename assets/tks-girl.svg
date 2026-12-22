@@ -41,7 +41,7 @@
 <!-- headphones removed -->
 <!-- necklace -->
 <path d="M148 282Q180 326 213 282" fill="none" stroke="#c6d5d0" stroke-width="3"/>
-<path d="M180 309V333M170 319H190" stroke="#c6d5d0" stroke-width="4" stroke-linecap="round"/>
+<path d="M180 309V321" stroke="#c6d5d0" stroke-width="3" stroke-linecap="round"/><path d="M180 318L167 327L180 337L193 327Z" fill="#d9e4df" stroke="#8da39a" stroke-width="1.5"/><text x="180" y="330" fill="#15221d" font-family="Arial,sans-serif" font-size="7" font-weight="900" text-anchor="middle">TKS</text>
 <circle cx="180" cy="309" r="5" fill="#16e6a5"/>
 <!-- sparkles -->
 <path d="M307 91L314 108L331 115L314 122L307 140L300 122L283 115L300 108Z" fill="#ffe58a"/>
