@@ -220,6 +220,18 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
 @media(min-width:700px){.top{min-height:430px}.brand-lockup{height:400px}.mascot-girl{width:360px;height:390px;left:0}.alien-bubble{left:43%;top:95px;max-width:390px;padding:20px}.alien-copy{font-size:15px}}
 @media(max-width:420px){.top{min-height:310px;margin-bottom:22px;padding-top:12px}.brand-lockup{height:290px}.logo{font-size:22px;top:9px}.mascot-girl{left:-18px;top:48px;width:62vw;height:245px}.beta{font-size:8px;padding:6px 8px;letter-spacing:.7px}.alien-bubble{left:43%;right:0;top:70px;width:auto;padding:11px 9px;border-radius:22px 22px 22px 7px}.alien-bubble-title{font-size:12px}.alien-bubble-title:before{font-size:15px}.alien-bubble-sub{font-size:11px}.alien-copy{font-size:11px;padding:9px 5px}.top .alien-bubble-sub b{font-size:12px}}
 
+/* Promo hero visibility and mobile composition fix */
+.top{min-height:410px!important;margin-bottom:26px!important}
+.brand-lockup{width:100%;height:380px!important}
+.mascot-girl{position:absolute!important;left:-18px!important;top:48px!important;width:min(64vw,330px)!important;height:330px!important;object-fit:contain!important;object-position:center bottom!important;z-index:2!important}
+.alien-bubble{display:flex!important;visibility:visible!important;opacity:1!important;position:absolute!important;z-index:8!important;left:43%!important;right:0!important;top:82px!important;width:auto!important;max-width:none!important;min-width:0!important;padding:13px 11px!important;gap:7px!important;background:linear-gradient(145deg,#08251c,#06110e)!important;border:2px solid #16e6a5!important;border-radius:22px 22px 22px 7px!important;box-shadow:0 0 18px #16e6a577!important}
+.alien-bubble:before{content:""!important;display:block!important;left:-8px!important;top:55%!important;width:14px!important;height:14px!important;background:#08251c!important;border-left:2px solid #16e6a5!important;border-bottom:2px solid #16e6a5!important;border-top:0!important;transform:rotate(45deg)!important}
+.alien-bubble-title:before{content:"Привет, игрок! 👋"!important;display:block!important;font-size:clamp(15px,3.8vw,20px)!important;margin-bottom:6px!important}
+.alien-bubble-title{font-size:clamp(12px,3vw,16px)!important;line-height:1.35!important}
+.alien-bubble-sub{font-size:clamp(11px,2.7vw,15px)!important;line-height:1.4!important}
+.alien-copy{display:block!important;width:100%!important;margin-top:5px!important;border-radius:30px!important;padding:10px 7px!important;font-size:clamp(10px,2.6vw,14px)!important}
+@media(max-width:420px){.top{min-height:350px!important}.brand-lockup{height:320px!important}.mascot-girl{left:-22px!important;top:58px!important;width:66vw!important;height:270px!important}.alien-bubble{left:42%!important;right:0!important;top:83px!important;padding:10px 8px!important;border-radius:18px 18px 18px 6px!important}.alien-bubble-title:before{font-size:15px!important}.alien-bubble-title{font-size:11px!important}.alien-bubble-sub{font-size:10px!important}.alien-copy{font-size:10px!important;padding:9px 4px!important}.beta{z-index:9!important}}
+
 </style>
 </head>
 <body>
@@ -230,7 +242,7 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
     <img class="mascot-girl" src="./assets/tks-girl.svg?v=4" alt="Девушка TKS HUB приветствует игроков" loading="eager" decoding="async">
     <div class="alien-bubble" id="promoBubble">
       <span class="alien-bubble-title">Привет! Рада тебя видеть. Вводи мой промо <b>TKS</b></span>
-      <span class="alien-bubble-sub">на RMRP и получи <b>60 000 виртов + 2 кейса BMW</b></span>
+      <span class="alien-bubble-sub">на RMRP и получи <b>60 000 виртов</b><br><span class="case-pair">🎁 BMW CASE&nbsp;&nbsp; 🎁 BMW CASE</span><br><b>+ 2 кейса BMW</b></span>
       <button type="button" class="alien-copy" id="alienCopy">Скопировать TKS</button>
     </div>
   </div>
