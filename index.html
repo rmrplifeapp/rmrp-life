@@ -257,6 +257,38 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
 .mascot-girl,.alien-bubble,.girl-spark,.alien-c,.alien-eye,.alien-mouth{animation:none!important;transition:none!important;transform:none!important}
 .girl-spark{display:none!important}
 
+
+/* TKS HUB static photo hero */
+.top{position:relative!important;display:block!important;min-height:0!important;margin:0 -4px 28px!important;padding:18px 4px 0!important;overflow:hidden!important;background:radial-gradient(ellipse at 32% 45%,#07543f 0%,#061a14 48%,#030907 82%)!important}
+.brand-lockup{position:relative!important;display:block!important;width:100%!important;height:clamp(360px,96vw,590px)!important;min-width:0!important;overflow:hidden!important}
+.logo{position:absolute!important;left:12px!important;top:10px!important;z-index:12!important;font-size:clamp(22px,5vw,32px)!important}
+.beta{position:absolute!important;right:10px!important;top:10px!important;z-index:12!important;margin:0!important}
+.mascot-girl{position:absolute!important;left:-3%!important;bottom:0!important;top:auto!important;width:61%!important;height:88%!important;max-width:440px!important;object-fit:contain!important;object-position:left bottom!important;display:block!important;border:0!important;background:transparent!important;filter:drop-shadow(0 0 20px #00d99b44)!important;z-index:2!important}
+.alien-bubble{position:absolute!important;left:auto!important;right:2%!important;top:clamp(92px,18vw,150px)!important;bottom:auto!important;width:51%!important;max-width:460px!important;min-width:0!important;box-sizing:border-box!important;display:flex!important;gap:8px!important;padding:clamp(12px,2.5vw,22px)!important;border:2px solid #16e6a5!important;border-radius:26px 26px 26px 8px!important;background:linear-gradient(145deg,#08251c,#06110e)!important;box-shadow:0 0 24px #16e6a544!important;z-index:8!important;opacity:1!important;visibility:visible!important}
+.alien-bubble:before{left:-9px!important;top:54%!important;width:16px!important;height:16px!important;background:#08251c!important;border-left:2px solid #16e6a5!important;border-bottom:2px solid #16e6a5!important;border-top:0!important;transform:rotate(45deg)!important}
+.alien-bubble-title{font-size:clamp(14px,2.7vw,22px)!important;line-height:1.35!important}
+.alien-bubble-title:before{content:"Привет, игрок! 👋";display:block;font-size:1.18em;margin-bottom:8px;color:#fff}
+.alien-bubble-sub{font-size:clamp(12px,2.2vw,18px)!important;line-height:1.45!important;color:#fff!important}
+.alien-copy{align-self:stretch!important;width:100%!important;margin-top:8px!important;padding:12px!important;border-radius:40px!important;background:linear-gradient(90deg,#16e6a5,#00c98b)!important;color:#03120d!important;font-size:clamp(12px,2vw,16px)!important;font-weight:900!important}
+.girl-spark{display:none!important}
+@media(max-width:520px){
+ .top{padding-top:12px!important}
+ .brand-lockup{height:clamp(360px,96vw,430px)!important}
+ .mascot-girl{left:-8%!important;width:62%!important;height:80%!important}
+ .alien-bubble{right:1%!important;top:clamp(92px,21vw,116px)!important;width:52%!important;padding:11px 9px!important;gap:5px!important;border-radius:20px 20px 20px 7px!important}
+ .alien-bubble-title{font-size:clamp(12px,3.3vw,16px)!important}
+ .alien-bubble-title:before{font-size:1.05em;margin-bottom:5px}
+ .alien-bubble-sub{font-size:clamp(10px,2.7vw,13px)!important}
+ .alien-copy{font-size:clamp(10px,2.7vw,13px)!important;padding:10px 5px!important}
+ .logo{font-size:22px!important;left:8px!important}
+ .beta{font-size:8px!important;right:5px!important;padding:6px 7px!important}
+}
+@media(min-width:521px){
+ .brand-lockup{height:540px!important}
+ .mascot-girl{width:48%!important;height:94%!important}
+ .alien-bubble{width:48%!important;top:145px!important}
+}
+
 </style>
 </head>
 <body>
@@ -264,7 +296,7 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
 <header class="top">
   <div class="brand-lockup">
     <div class="logo">TKS <span>HUB</span></div>
-    <img class="mascot-girl" src="./assets/tks-girl.svg?v=4" alt="Девушка TKS HUB приветствует игроков" loading="eager" decoding="async">
+    <img class="mascot-girl" src="./assets/tks-woman.jpg?v=1" alt="Девушка TKS HUB приветствует игроков" loading="eager" decoding="async">
     <div class="alien-bubble" id="promoBubble">
       <span class="alien-bubble-title">Привет! Рада тебя видеть. Вводи мой промо <b>TKS</b></span>
       <span class="alien-bubble-sub">на RMRP и получи <b>60 000 виртов</b><br><span class="case-pair">🎁 BMW CASE&nbsp;&nbsp; 🎁 BMW CASE</span><br><b>+ 2 кейса BMW</b></span>
