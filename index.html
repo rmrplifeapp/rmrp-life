@@ -232,6 +232,25 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
 .alien-copy{display:block!important;width:100%!important;margin-top:5px!important;border-radius:30px!important;padding:10px 7px!important;font-size:clamp(10px,2.6vw,14px)!important}
 @media(max-width:420px){.top{min-height:350px!important}.brand-lockup{height:320px!important}.mascot-girl{left:-22px!important;top:58px!important;width:66vw!important;height:270px!important}.alien-bubble{left:42%!important;right:0!important;top:83px!important;padding:10px 8px!important;border-radius:18px 18px 18px 6px!important}.alien-bubble-title:before{font-size:15px!important}.alien-bubble-title{font-size:11px!important}.alien-bubble-sub{font-size:10px!important}.alien-copy{font-size:10px!important;padding:9px 4px!important}.beta{z-index:9!important}}
 
+
+/* Homepage hero: compact editorial layout inspired by the approved reference */
+.top{position:relative!important;display:block!important;min-height:0!important;margin:0 -4px 26px!important;padding:18px 4px 0!important;isolation:isolate}
+.top:before{content:"";position:absolute;inset:0 -20px 0;background:radial-gradient(ellipse at 30% 42%,#087e5966,transparent 58%),linear-gradient(110deg,#06110e,#020807 72%);z-index:-2}
+.top:after{content:"";position:absolute;inset:auto -20px 0;height:1px;background:linear-gradient(90deg,transparent,#16e6a566,transparent)}
+.brand-lockup{position:relative!important;width:100%!important;height:clamp(340px,88vw,590px)!important;min-width:0!important}
+.logo{left:10px!important;top:10px!important;font-size:clamp(22px,5vw,32px)!important;z-index:10!important}
+.beta{position:absolute!important;right:8px!important;top:10px!important;margin:0!important;font-size:clamp(8px,2vw,12px)!important;z-index:10!important}
+.mascot-girl{left:-16px!important;top:48px!important;width:min(64vw,430px)!important;height:calc(100% - 48px)!important;object-fit:contain!important;object-position:left bottom!important;z-index:2!important;filter:drop-shadow(0 5px 22px #00d99b66)!important}
+.alien-bubble{display:flex!important;visibility:visible!important;opacity:1!important;position:absolute!important;left:45%!important;right:2px!important;top:clamp(82px,18vw,150px)!important;width:auto!important;max-width:470px!important;min-width:0!important;padding:clamp(12px,3vw,22px)!important;gap:8px!important;background:linear-gradient(145deg,#08251c,#06110e)!important;border:2px solid #16e6a5!important;border-radius:26px 26px 26px 8px!important;box-shadow:0 0 24px #16e6a577,inset 0 0 20px #16e6a51a!important;z-index:8!important}
+.alien-bubble:before{content:""!important;display:block!important;left:-9px!important;top:55%!important;width:16px!important;height:16px!important;background:#08251c!important;border-left:2px solid #16e6a5!important;border-bottom:2px solid #16e6a5!important;transform:rotate(45deg)!important}
+.alien-bubble-title{font-size:clamp(13px,3.2vw,20px)!important;line-height:1.35!important}
+.alien-bubble-title:before{content:"Привет, игрок! 👋"!important;display:block!important;font-size:clamp(17px,4vw,25px)!important;margin-bottom:8px!important;color:#fff!important}
+.alien-bubble-sub{font-size:clamp(12px,2.8vw,18px)!important;line-height:1.45!important;color:#fff!important}
+.case-pair{display:inline-block!important;margin:4px 0!important;color:#16e6a5!important;font-weight:900!important}
+.alien-copy{display:block!important;width:100%!important;margin-top:7px!important;border-radius:40px!important;padding:12px 9px!important;font-size:clamp(11px,2.6vw,16px)!important;background:linear-gradient(90deg,#16e6a5,#00c98b)!important;color:#03120d!important;font-weight:900!important;box-shadow:0 0 20px #16e6a555!important}
+.promo-dismissed{display:none!important}
+@media(max-width:480px){.brand-lockup{height:clamp(320px,91vw,410px)!important}.mascot-girl{left:-22px!important;top:55px!important;width:65vw!important;height:calc(100% - 55px)!important}.alien-bubble{left:43%!important;right:0!important;top:78px!important;padding:11px 9px!important;border-radius:20px 20px 20px 7px!important;gap:5px!important}.alien-bubble-title:before{font-size:16px!important;margin-bottom:5px!important}.alien-bubble-title{font-size:11px!important}.alien-bubble-sub{font-size:10px!important}.alien-copy{font-size:10px!important;padding:10px 5px!important}.beta{font-size:8px!important;padding:6px 8px!important}}
+
 </style>
 </head>
 <body>
