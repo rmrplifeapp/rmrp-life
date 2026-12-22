@@ -203,6 +203,23 @@ h1 { font-size:clamp(31px,7vw,49px); line-height:.99; letter-spacing:-1.6px; mar
 
 .top{margin-bottom:178px}
 @media(max-width:420px){.top{margin-bottom:160px}}
+/* TKS HUB hero redesign */
+.top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;min-height:390px;margin:0 -4px 24px;padding:18px 4px 0;isolation:isolate}
+.top:before{content:"";position:absolute;inset:0 -20px 0;background:radial-gradient(ellipse at 32% 45%,#087e5944,transparent 58%),linear-gradient(110deg,#06110e,#020807 72%);z-index:-2}
+.top:after{content:"";position:absolute;inset:auto -20px 0;height:1px;background:linear-gradient(90deg,transparent,#16e6a566,transparent)}
+.brand-lockup{position:relative;display:block;min-width:0;height:360px}
+.logo{position:absolute;left:0;top:8px;z-index:4;font-size:25px;white-space:nowrap}
+.mascot-girl{position:absolute;left:-18px;top:40px;width:min(66vw,300px);height:320px;object-fit:contain;object-position:center bottom;z-index:1;filter:drop-shadow(0 5px 16px #00d99b55)}
+.beta{position:relative;z-index:4;justify-self:end;margin-top:8px;white-space:nowrap}
+.alien-bubble{position:absolute;left:44%;right:0;top:74px;width:auto;max-width:330px;min-width:0;padding:14px 12px 12px;background:linear-gradient(145deg,#071d17,#030b09);border:2px solid #16e6a5;border-radius:28px 28px 28px 8px;box-shadow:0 0 15px #16e6a566,inset 0 0 18px #16e6a51a;gap:7px}
+.alien-bubble:before{left:-8px;top:58%;width:14px;height:14px;background:#071d17;border-left:2px solid #16e6a5;border-bottom:2px solid #16e6a5;border-top:0;transform:rotate(45deg)}
+.alien-bubble-title{font-size:clamp(13px,3.2vw,17px);line-height:1.35}
+.alien-bubble-title:before{content:"Привет, игрок! 👋";display:block;font-size:clamp(16px,4vw,20px);margin-bottom:5px;color:#fff}
+.alien-bubble-sub{font-size:clamp(12px,2.9vw,15px);line-height:1.45;color:#fff}
+.alien-copy{align-self:stretch;border-radius:30px;padding:11px 9px;margin-top:4px;font-size:13px;box-shadow:0 0 16px #16e6a555}
+@media(min-width:700px){.top{min-height:430px}.brand-lockup{height:400px}.mascot-girl{width:360px;height:390px;left:0}.alien-bubble{left:43%;top:95px;max-width:390px;padding:20px}.alien-copy{font-size:15px}}
+@media(max-width:420px){.top{min-height:310px;margin-bottom:22px;padding-top:12px}.brand-lockup{height:290px}.logo{font-size:22px;top:9px}.mascot-girl{left:-18px;top:48px;width:62vw;height:245px}.beta{font-size:8px;padding:6px 8px;letter-spacing:.7px}.alien-bubble{left:43%;right:0;top:70px;width:auto;padding:11px 9px;border-radius:22px 22px 22px 7px}.alien-bubble-title{font-size:12px}.alien-bubble-title:before{font-size:15px}.alien-bubble-sub{font-size:11px}.alien-copy{font-size:11px;padding:9px 5px}.top .alien-bubble-sub b{font-size:12px}}
+
 </style>
 </head>
 <body>
