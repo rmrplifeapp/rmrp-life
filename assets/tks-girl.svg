@@ -38,12 +38,7 @@
 <!-- hair fringe -->
 <path d="M105 128Q100 56 174 47Q240 41 259 111Q224 87 202 95Q161 111 105 128Z" fill="url(#hair)"/>
 <path d="M145 58Q130 95 143 119M177 48Q160 92 174 113M213 57Q230 80 229 103" fill="none" stroke="#80573f" stroke-width="5" opacity=".55"/>
-<!-- headphones -->
-<path d="M93 177Q75 59 181 49Q279 48 271 177" fill="none" stroke="#111a1d" stroke-width="19"/>
-<path d="M93 177Q75 59 181 49Q279 48 271 177" fill="none" stroke="#16e6a5" stroke-width="4"/>
-<rect x="76" y="155" width="38" height="83" rx="17" fill="#111a1d" stroke="#16e6a5" stroke-width="5"/>
-<rect x="250" y="155" width="38" height="83" rx="17" fill="#111a1d" stroke="#16e6a5" stroke-width="5"/>
-<text x="95" y="201" fill="#16e6a5" font-family="Arial" font-size="10" font-weight="900" text-anchor="middle">TKS</text>
+<!-- headphones removed -->
 <!-- necklace -->
 <path d="M148 282Q180 326 213 282" fill="none" stroke="#c6d5d0" stroke-width="3"/>
 <path d="M180 309V333M170 319H190" stroke="#c6d5d0" stroke-width="4" stroke-linecap="round"/>
